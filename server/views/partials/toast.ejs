@@ -1,0 +1,5 @@
+<% // Toast 容器（role=status aria-live=polite；3–5s 自动消失；不抢焦点） %>
+<div class="c-toast" role="status" aria-live="polite" data-toast hidden>
+  <span class="c-toast__msg" data-toast-msg></span>
+  <button class="c-toast__close" type="button" aria-label="Dismiss notification" data-toast-close><%- include('svg-icon', { name: 'cross' }) %></button>
+</div>

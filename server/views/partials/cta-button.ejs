@@ -1,0 +1,27 @@
+<%
+// 统一 CTA 按钮（带图标前缀规范 §12.14）。图标为装饰性 aria-hidden。
+// locals: variant(primary|amazon|secondary|ghost), href, label, icon?, type('a'|'button'),
+//         event?, product?, brand?, category?, article?, ctaPosition?, destination?, block?, sm?, extra?
+const variant = locals.variant || 'primary';
+const tag = locals.href ? 'a' : (locals.type || 'button');
+const icon = locals.icon || (variant === 'amazon' ? 'cart' : variant === 'secondary' ? 'arrow-right' : null);
+const cls = ['c-cta', 'c-cta--' + variant];
+if (locals.block) cls.push('c-cta--block');
+if (locals.sm) cls.push('c-cta--sm');
+const attrs = [];
+if (locals.event) attrs.push('data-event="' + locals.event + '"');
+if (locals.product) attrs.push('data-product="' + locals.product + '"');
+if (locals.brand) attrs.push('data-brand="' + locals.brand + '"');
+if (locals.category) attrs.push('data-category="' + locals.category + '"');
+if (locals.article) attrs.push('data-article="' + locals.article + '"');
+if (locals.ctaPosition) attrs.push('data-cta-position="' + locals.ctaPosition + '"');
+if (locals.destination) attrs.push('data-destination="' + locals.destination + '"');
+if (variant === 'amazon') {
+  attrs.push('rel="nofollow sponsored noopener"');
+  if (tag === 'a') attrs.push('target="_blank"');
+}
+const open = tag === 'a'
+  ? '<a class="' + cls.join(' ') + '"' + (locals.href ? ' href="' + locals.href + '"' : '') + (attrs.length ? ' ' + attrs.join(' ') : '') + '>'
+  : '<button type="button" class="' + cls.join(' ') + '"' + (attrs.length ? ' ' + attrs.join(' ') : '') + '>';
+const close = tag === 'a' ? '</a>' : '</button>';
+%><%- open %><% if (icon) { %><%- include('svg-icon', { name: icon }) %><% } %><span><%= locals.label || 'Learn more' %></span><%- close %>

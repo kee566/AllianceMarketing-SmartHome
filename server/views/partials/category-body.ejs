@@ -1,0 +1,139 @@
+<%
+// 分类页 / 二级分类页共享主体（§9.2）。
+// page: category, chain, children?, top?, picks, comparison, guides, vsArticles?, howTo?, howWeTested?, faqs
+const cat = page.category;
+const top = page.top;
+const crumbs = [{ label: cat.name_en }];
+if (top) crumbs.unshift({ label: top.name_en, href: '/' + top.slug + '/' });
+%>
+<section class="section">
+  <div class="wrap">
+    <%- include('breadcrumb', { items: crumbs }) %>
+  </div>
+</section>
+
+<!-- Category hero -->
+<section class="cat-hero">
+  <div class="wrap">
+    <span class="eyebrow"><%= top ? top.name_en : 'Category' %></span>
+    <h1><%= cat.name_en %> <span class="cat-hero__zh">/ <%= cat.name_zh %></span></h1>
+    <p class="lead" style="margin-top:20px"><%= cat.description %></p>
+    <div class="cluster" style="margin-top:24px">
+      <%- include('cta-button', { variant: 'primary', href: '#best-picks', label: 'See Best Picks', icon: 'star' }) %>
+      <span class="meta"><%- include('svg-icon', { name: 'clock' }) %> Updated June 2026</span>
+    </div>
+  </div>
+</section>
+
+<% if (page.children && page.children.length) { %>
+<!-- Subcategory cards -->
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Categories</span>
+      <h2>Explore <%= cat.name_en %></h2>
+    </div>
+    <div class="grid-3">
+      <% page.children.forEach((ch) => { %>
+      <a class="c-catcard" href="/<%= cat.slug %>/<%= ch.slug %>/" style="text-decoration:none;color:inherit" data-event="category_card_click" data-category="<%= ch.id %>">
+        <span class="c-catcard__ico" aria-hidden="true"><%- include('svg-icon', { name: ch.icon || 'sparkles' }) %></span>
+        <h3><%= ch.name_en %> <span class="c-catcard__zh"><%= ch.name_zh %></span></h3>
+        <p><%= ch.description %></p>
+        <span class="c-cta c-cta--ghost" style="margin-top:auto"><%= ch.name_en %><%- include('svg-icon', { name: 'arrow-right' }) %></span>
+      </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- Best Picks -->
+<section class="section" id="best-picks">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Best Picks</span>
+      <h2>Top-rated <%= cat.name_en.toLowerCase() %></h2>
+      <p>Our highest-scoring picks in this category, ranked by editorial rating.</p>
+    </div>
+    <% if (page.picks && page.picks.length) { %>
+    <div class="grid-cards">
+      <% page.picks.forEach((p) => { %>
+      <%- include('product-card', { product: p, ctaPosition: 'top_picks_card' }) %>
+      <% }); %>
+    </div>
+    <% } else { %>
+    <p class="meta">New picks for this category are coming soon. Browse our <a href="/#guides">buying guides</a> in the meantime.</p>
+    <% } %>
+  </div>
+</section>
+
+<% if (page.comparison && page.comparison.length) { %>
+<!-- Comparison -->
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Quick Comparison</span>
+      <h2>Compare top <%= cat.name_en.toLowerCase() %></h2>
+    </div>
+    <%- include('comparison-table', { products: page.comparison }) %>
+  </div>
+</section>
+<% } %>
+
+<% if (page.guides && page.guides.length) { %>
+<!-- Buying Guides -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Buying Guides</span>
+      <h2><%= cat.name_en %> guides</h2>
+    </div>
+    <%- include('related-guides-card', { articles: page.guides }) %>
+  </div>
+</section>
+<% } %>
+
+<% if (page.vsArticles && page.vsArticles.length) { %>
+<!-- VS comparisons -->
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Head-to-Head</span>
+      <h2>Brand comparisons</h2>
+    </div>
+    <%- include('related-guides-card', { articles: page.vsArticles }) %>
+  </div>
+</section>
+<% } %>
+
+<% if (page.howWeTested && page.howWeTested.length) { %>
+<!-- How We Tested -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">How We Tested</span>
+      <h2>How we evaluate <%= cat.name_en.toLowerCase() %></h2>
+    </div>
+    <ol class="how-steps">
+      <% page.howWeTested.forEach((s) => { %>
+      <li><strong><%= s.step %></strong><span class="meta"><%= s.zh %></span><p><%= s.desc %></p></li>
+      <% }); %>
+    </ol>
+  </div>
+</section>
+<% } %>
+
+<% if (page.faqs && page.faqs.length) { %>
+<!-- FAQ -->
+<section class="section section--alt">
+  <div class="wrap" style="max-width:860px">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2><%= cat.name_en %> questions, answered</h2>
+    </div>
+    <%- include('faq', { faqs: page.faqs, prefix: 'cat-faq' }) %>
+  </div>
+</section>
+<% } %>
+
+<%- include('newsletter') %>

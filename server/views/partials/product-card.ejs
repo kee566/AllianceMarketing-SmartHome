@@ -1,0 +1,38 @@
+<%
+// Product Card（§12.1）：徽章 / 序号 / 图 / 名 / 适合谁 / 评分 / 价格 / Amazon CTA / Read review
+// locals: product, reviewHref?, ctaPosition?, articleSlug?, showRank?
+const p = locals.product || {};
+const rank = (locals.showRank !== false && p.rank) ? p.rank : null;
+const compat = (p.specs && (p.specs.Compatibility || p.specs.compatibility)) || '';
+const ctaPos = locals.ctaPosition || 'top_picks_card';
+const evt = 'affiliate_click';
+// Read review 链接：显式 > 由 productArticle 映射回退
+let reviewHref = locals.reviewHref;
+if (reviewHref === undefined) {
+  const slug = (typeof productArticle !== 'undefined' && productArticle[p.id]) || null;
+  reviewHref = slug ? ('/' + slug + '/#' + (p.review_anchor || ('product-' + (p.rank || 1)))) : null;
+}
+%><article class="c-product-card">
+  <div class="c-product-card__media">
+    <% if (p.award) { %><span class="c-product-card__badge"><%- include('award-badge', { award: p.award, sm: true }) %></span><% } %>
+    <% if (rank) { %><span class="c-product-card__rank" aria-hidden="true">#<%= rank %></span><% } %>
+    <%- include('img', { src: p.image, alt: (p.brand + ' ' + p.name), width: 600, height: 450, ratio: '4/3', label: p.brand, sub: p.name }) %>
+  </div>
+  <div class="c-product-card__body">
+    <h3 class="c-product-card__name"><%= p.brand %> <%= p.name %></h3>
+    <% if (p.best_for) { %><p class="c-product-card__bestfor"><%= p.best_for %></p><% } %>
+    <%- include('rating-stars', { product: p }) %>
+    <div class="c-product-card__meta">
+      <span class="c-chip"><%= priceNoteLabel(p.price_note) %></span>
+      <% if (compat) { %><span class="c-chip c-chip--ghost"><%- include('svg-icon', { name: 'sparkles' }) %><%= compat %></span><% } %>
+    </div>
+  </div>
+  <div class="c-product-card__cta">
+    <%- include('cta-button', { variant: 'amazon', href: p.affiliate_url, label: 'Check Price on Amazon', icon: 'cart', event: evt, product: p.id, brand: p.brand, category: p.category_id, article: locals.articleSlug, ctaPosition: ctaPos, destination: 'amazon', block: true, sm: true }) %>
+    <% if (locals.reviewHref) { %>
+    <%- include('cta-button', { variant: 'ghost', href: locals.reviewHref, label: 'Read review', icon: 'arrow-right', event: 'product_card_click', product: p.id, sm: true, block: true }) %>
+    <% } else if (reviewHref) { %>
+    <%- include('cta-button', { variant: 'ghost', href: reviewHref, label: 'Read review', icon: 'arrow-right', event: 'product_card_click', product: p.id, sm: true, block: true }) %>
+    <% } %>
+  </div>
+</article>

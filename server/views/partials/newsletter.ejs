@@ -1,0 +1,20 @@
+<%
+// Newsletter（§7.1 模块 12）：可见 <label> + aria-live 错误；前端校验 stub。
+%><section class="c-newsletter section--alt" aria-labelledby="nl-title">
+  <div class="wrap c-newsletter__inner">
+    <div>
+      <span class="eyebrow">Stay sharp</span>
+      <h2 id="nl-title">Get our monthly smart home briefing</h2>
+      <p>New "Best of" guides, deal alerts, and the occasional reality check on overhyped gear. No spam, unsubscribe anytime.</p>
+    </div>
+    <form class="c-newsletter__form" data-newsletter-form novalidate>
+      <div class="c-newsletter__row">
+        <label class="vh" for="nl-email">Email address</label>
+        <input id="nl-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required aria-required="true">
+        <%- include('cta-button', { type: 'button', variant: 'primary', label: 'Subscribe', event: 'newsletter_signup' }) %>
+      </div>
+      <p class="c-field__error" role="alert" data-error hidden></p>
+      <p class="meta">By subscribing you agree to our <a href="/privacy/">privacy policy</a>.</p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,34 @@
+<%- include('../partials/head', { page }) %>
+<section class="section">
+  <div class="wrap">
+    <%- include('../partials/breadcrumb', { items: [{ label: 'Privacy Policy' }] }) %>
+    <header class="page-title" style="margin-top:24px">
+      <span class="eyebrow">Legal</span>
+      <h1>Privacy Policy</h1>
+    </header>
+    <div class="prose" style="margin-top:24px">
+      <p class="meta">Last updated: June 2026</p>
+      <p>This policy explains what information <%= site.name %> collects, how we use it, and the choices you have.</p>
+
+      <h2>Information we collect</h2>
+      <ul>
+        <li><strong>Analytics data:</strong> aggregated, anonymous usage metrics (pages viewed, approximate region, device type) to understand what content is useful.</li>
+        <li><strong>Newsletter email:</strong> only if you voluntarily subscribe. We use it solely to send updates and never sell it.</li>
+        <li><strong>Cookies:</strong> we use a minimal set for analytics and preference persistence where applicable.</li>
+      </ul>
+
+      <h2>How we use it</h2>
+      <p>To improve our articles, understand which guides resonate, and — if you subscribe — send you occasional emails. We do not run intrusive ad profiles.</p>
+
+      <h2>Affiliate links</h2>
+      <p>When you click an Amazon link, Amazon may set its own cookies as part of its Associates Program. See <a href="https://www.amazon.com/gp/help/customer/display.html" rel="nofollow sponsored noopener" target="_blank">Amazon's privacy notice</a>.</p>
+
+      <h2>Your choices</h2>
+      <p>You can unsubscribe from emails at any time via the link in every message, and you can block or clear cookies in your browser settings.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about privacy? Reach us via the <a href="/contact/">contact page</a>.</p>
+    </div>
+  </div>
+</section>
+<%- include('../partials/foot') %>

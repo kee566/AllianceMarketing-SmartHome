@@ -1,0 +1,31 @@
+<%
+// Rating Breakdown Bars（§12.6）：7 维子分可视化；role=img + aria-label；仅 transform 动画。
+// locals: breakdown{performance,setup,compatibility,value,privacy,long_term_cost,support}, overall?(显示总分), compact?
+const b = locals.breakdown || {};
+const dims = [
+  ['Performance', b.performance],
+  ['Setup', b.setup],
+  ['Compatibility', b.compatibility],
+  ['Value', b.value],
+  ['Privacy', b.privacy],
+  ['Long-term cost', b.long_term_cost],
+  ['Support', b.support],
+];
+const fmt = (v) => (v == null ? '—' : (Math.round(Number(v) * 10) / 10).toFixed(1));
+%><ul class="c-rating-breakdown"<% if (locals.compact) { %> data-compact<% } %> aria-label="Score breakdown">
+  <% dims.forEach(([label, val]) => { const pct = breakdownPercent(val); %>
+  <li>
+    <span class="rb-label"><%= label %></span>
+    <span class="rb-track" role="img" aria-label="<%= fmt(val) %> out of 10">
+      <span class="rb-fill is-animated" style="--fill: <%= pct %>%"></span>
+    </span>
+    <span class="rb-num"><%= fmt(val) %></span>
+  </li>
+  <% }); %>
+  <% if (locals.overall != null) { %>
+  <li class="rb-total">
+    <span class="rb-label">Overall</span>
+    <span class="rb-num rb-overall"><%= fmt(locals.overall) %> <span class="rb-of">/ 10</span></span>
+  </li>
+  <% } %>
+</ul>

@@ -1,0 +1,139 @@
+[
+  {
+    "id": "smart-home-security",
+    "name_en": "Smart Home Security",
+    "name_zh": "智能安防与门禁",
+    "slug": "smart-home-security",
+    "parent_id": null,
+    "description": "Protect your home with cameras, video doorbells, smart locks, and smart sensors — without overpaying for features you do not need.",
+    "icon": "shield"
+  },
+  {
+    "id": "security-cameras",
+    "name_en": "Security Cameras",
+    "name_zh": "智能摄像头",
+    "slug": "security-cameras",
+    "parent_id": "smart-home-security",
+    "description": "Indoor and outdoor cameras with and without subscription, local storage, and smart detection.",
+    "icon": "shield"
+  },
+  {
+    "id": "video-doorbells",
+    "name_en": "Video Doorbells",
+    "name_zh": "视频门铃",
+    "slug": "video-doorbells",
+    "parent_id": "smart-home-security",
+    "description": "Wired and battery video doorbells for packages, visitors, and two-way talk.",
+    "icon": "home"
+  },
+  {
+    "id": "smart-locks",
+    "name_en": "Smart Locks",
+    "name_zh": "智能门锁",
+    "slug": "smart-locks",
+    "parent_id": "smart-home-security",
+    "description": "Renter-friendly retrofit locks and permanent smart deadbolts with app, code, and fingerprint access.",
+    "icon": "lock"
+  },
+  {
+    "id": "sensors-alarms",
+    "name_en": "Sensors & Alarms",
+    "name_zh": "传感器与报警器",
+    "slug": "sensors-alarms",
+    "parent_id": "smart-home-security",
+    "description": "Motion, contact, leak, and smoke sensors plus smart sirens and alarm hubs.",
+    "icon": "shield"
+  },
+
+  {
+    "id": "smart-cleaning-robots",
+    "name_en": "Smart Cleaning Robots",
+    "name_zh": "智能清洁与家务机器人",
+    "slug": "smart-cleaning-robots",
+    "parent_id": null,
+    "description": "Robot vacuums, mops, and outdoor cleaning bots that handle pet hair, hard floors, and yard work.",
+    "icon": "robot"
+  },
+  {
+    "id": "robot-vacuums",
+    "name_en": "Robot Vacuums",
+    "name_zh": "扫拖机器人",
+    "slug": "robot-vacuums",
+    "parent_id": "smart-cleaning-robots",
+    "description": "Robot vacuums and mop combos with self-empty, obstacle avoidance, and pet-hair performance.",
+    "icon": "robot"
+  },
+  {
+    "id": "vacuum-floor-care",
+    "name_en": "Vacuum & Floor Care",
+    "name_zh": "无线吸尘与洗地",
+    "slug": "vacuum-floor-care",
+    "parent_id": "smart-cleaning-robots",
+    "description": "Cordless stick vacuums and hard-floor cleaners for quick daily cleanup.",
+    "icon": "robot"
+  },
+  {
+    "id": "outdoor-cleaning-robots",
+    "name_en": "Outdoor Cleaning Robots",
+    "name_zh": "户外清洁机器人",
+    "slug": "outdoor-cleaning-robots",
+    "parent_id": "smart-cleaning-robots",
+    "description": "Robotic lawn mowers and pressure-washing bots for yards, patios, and pools.",
+    "icon": "robot"
+  },
+  {
+    "id": "parts-accessories",
+    "name_en": "Parts & Accessories",
+    "name_zh": "配件与耗材",
+    "slug": "parts-accessories",
+    "parent_id": "smart-cleaning-robots",
+    "description": "Replacement brushes, filters, mop pads, dust bags, and batteries for cleaning robots.",
+    "icon": "sparkles"
+  },
+
+  {
+    "id": "smart-energy-automation",
+    "name_en": "Smart Energy & Automation",
+    "name_zh": "智能节能与自动化",
+    "slug": "smart-energy-automation",
+    "parent_id": null,
+    "description": "Thermostats, lighting, plugs, and sensors that save energy and automate your home with Matter and Thread.",
+    "icon": "bolt"
+  },
+  {
+    "id": "smart-thermostats-air",
+    "name_en": "Smart Thermostats & Air",
+    "name_zh": "智能温控与空气",
+    "slug": "smart-thermostats-air",
+    "parent_id": "smart-energy-automation",
+    "description": "Learning thermostats, air-quality monitors, and smart HVAC controllers for lower bills.",
+    "icon": "bolt"
+  },
+  {
+    "id": "smart-lighting",
+    "name_en": "Smart Lighting",
+    "name_zh": "智能照明",
+    "slug": "smart-lighting",
+    "parent_id": "smart-energy-automation",
+    "description": "Smart bulbs, strips, and switches with Matter and Thread for whole-home lighting scenes.",
+    "icon": "sparkles"
+  },
+  {
+    "id": "smart-plugs-switches-sensors",
+    "name_en": "Smart Plugs, Switches & Sensors",
+    "name_zh": "插座、开关与传感器",
+    "slug": "smart-plugs-switches-sensors",
+    "parent_id": "smart-energy-automation",
+    "description": "Matter and Thread smart plugs, switches, and presence sensors with energy monitoring.",
+    "icon": "bolt"
+  },
+  {
+    "id": "home-energy-management",
+    "name_en": "Home Energy Management",
+    "name_zh": "家庭能源管理",
+    "slug": "home-energy-management",
+    "parent_id": "smart-energy-automation",
+    "description": "Whole-home energy monitors, smart breaker panels, and solar-ready automation.",
+    "icon": "bolt"
+  }
+]

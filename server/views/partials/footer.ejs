@@ -1,0 +1,50 @@
+<%
+const nav = locals.nav || [];
+%>
+<footer class="f" role="contentinfo">
+  <div class="wrap f-inner">
+    <div class="f-brand">
+      <a class="h-logo f-logo" href="/" aria-label="<%= site.name %> home">
+        <span class="h-logo-mark" aria-hidden="true"><%- include('svg-icon', { name: 'home' }) %></span>
+        <span class="h-logo-text"><%= site.name %><span class="h-logo-sub">Guides</span></span>
+      </a>
+      <p class="f-tagline"><%= site.description %></p>
+      <p class="f-disclosure"><%= site.name %> is a participant in the Amazon Associates Program. As an Amazon Associate we earn from qualifying purchases.</p>
+    </div>
+
+    <nav class="f-col" aria-label="Categories">
+      <h4>Categories</h4>
+      <ul>
+        <% nav.forEach((item) => { %>
+        <li><a href="/<%= item.category.slug %>/"><%= item.category.name_en %></a></li>
+        <% }); %>
+      </ul>
+    </nav>
+
+    <nav class="f-col" aria-label="Resources">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="/#guides">Buying Guides</a></li>
+        <li><a href="/#deals">Deals</a></li>
+        <li><a href="/#how-we-tested">How We Test</a></li>
+        <li><a href="/sitemap.xml">Sitemap</a></li>
+      </ul>
+    </nav>
+
+    <nav class="f-col" aria-label="Company">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="/about/">About Us</a></li>
+        <li><a href="/disclosure/">Affiliate Disclosure</a></li>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="f-bottom">
+    <div class="wrap f-bottom-inner">
+      <p>© <%= year %> <%= site.name %>. All rights reserved.</p>
+      <p class="f-amazon">Amazon and the Amazon logo are trademarks of Amazon.com, Inc. or its affiliates.</p>
+    </div>
+  </div>
+</footer>

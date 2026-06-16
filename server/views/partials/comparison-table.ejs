@@ -1,0 +1,50 @@
+<%
+// Comparison Table（§12.8）：真 <table> + 斑马纹 + sticky thead + 行内双 CTA；
+// 移动端 CSS 转卡片（td[data-label]::before 提供标签）。屏幕阅读器纯文本 <caption>。
+// locals: products[], articleSlug?, id?(锚点用), showReview?(默认 true)
+const products = locals.products || [];
+const id = locals.id || '';
+const showReview = locals.showReview !== false;
+%><div class="c-comparison"<% if (id) { %> id="<%= id %>"<% } %>>
+  <div class="c-comparison__scroll" role="region" aria-label="Comparison table" tabindex="0">
+    <table>
+      <caption class="vh">Side-by-side comparison of <%= products.length %> products by award, best-for, price tier, compatibility, and rating.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Product</th>
+          <th scope="col">Award</th>
+          <th scope="col">Best For</th>
+          <th scope="col">Price</th>
+          <th scope="col">Works With</th>
+          <th scope="col" aria-sort="descending">Rating</th>
+          <th scope="col"><span class="vh">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% products.forEach((p) => { const compat = (p.specs && (p.specs.Compatibility || p.specs.compatibility)) || '—'; %>
+        <tr>
+          <th scope="row" data-label="Product">
+            <div class="c-comparison__prod">
+              <%- include('img', { src: p.image, alt: '', width: 80, height: 80, ratio: '1/1', label: p.brand, tint:'#F1EEFF' }) %>
+              <span><%= p.brand %> <%= p.name %></span>
+            </div>
+          </th>
+          <td data-label="Award"><%- include('award-badge', { award: p.award || 'Pick', sm: true }) %></td>
+          <td data-label="Best For"><%= p.best_for || '—' %></td>
+          <td data-label="Price"><span class="c-chip"><%= priceNoteLabel(p.price_note) %></span></td>
+          <td data-label="Works With"><%= compat %></td>
+          <td data-label="Rating"><%- include('rating-stars', { product: p, size: 'sm' }) %></td>
+          <td data-label="Actions">
+            <div class="c-comparison__cta">
+              <%- include('cta-button', { variant: 'amazon', href: p.affiliate_url, label: 'Check Price', icon: 'cart', event: 'comparison_table_click', product: p.id, brand: p.brand, category: p.category_id, article: locals.articleSlug, ctaPosition: 'comparison_table', destination: 'amazon', sm: true }) %>
+              <% if (showReview && (p.review_anchor || locals.articleSlug)) { %>
+              <%- include('cta-button', { variant: 'ghost', href: (locals.articleSlug ? '/' + locals.articleSlug + '/' : '') + '#' + (p.review_anchor || ('product-' + (p.rank || 1))), label: 'Read Review', icon: 'arrow-right', event: 'comparison_table_click', product: p.id, sm: true }) %>
+              <% } %>
+            </div>
+          </td>
+        </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "jane-doe",
+    "name": "Jane Doe",
+    "slug": "jane-doe",
+    "job_title": "Smart Home Editor",
+    "avatar": "",
+    "bio": "Jane has spent a decade testing smart home gear, from the first generation of connected locks to today's Matter-enabled ecosystems. She focuses on real household outcomes — security, privacy, and renter-friendly setup.",
+    "credentials": ["10+ years testing smart home devices", "50+ products tested annually", "Former IoT QA lead"],
+    "testing_hours": 1200,
+    "disclosure_url": "/disclosure/"
+  },
+  {
+    "id": "r-smith",
+    "name": "Rebecca Smith",
+    "slug": "r-smith",
+    "job_title": "Review Editor",
+    "avatar": "",
+    "bio": "Rebecca edits and fact-checks every guide before it ships. She verifies specs, ecosystem compatibility, and pricing claims, and re-reviews picks each quarter to keep recommendations accurate.",
+    "credentials": ["8 years consumer-tech editing", "Fact-checks every published pick", "Matter 1.4 certified reviewer"],
+    "testing_hours": 600,
+    "disclosure_url": "/disclosure/"
+  },
+  {
+    "id": "marcus-lee",
+    "name": "Marcus Lee",
+    "slug": "marcus-lee",
+    "job_title": "Cleaning Robots Lead",
+    "avatar": "",
+    "bio": "Marcus runs our robot vacuum and floor-care testing, including pet-hair, hardwood, and high-pile carpet benchmarks. He has measured suction, navigation, and maintenance costs on more than 40 robot vacuums.",
+    "credentials": ["40+ robot vacuums benchmarked", "Pet-hair & carpet testing specialist", "5 years cleaning-robot reviews"],
+    "testing_hours": 800,
+    "disclosure_url": "/disclosure/"
+  }
+]

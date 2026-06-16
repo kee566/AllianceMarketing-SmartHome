@@ -1,0 +1,20 @@
+<%
+// FAQ Accordion（§12.9）：aria-expanded / hidden；键盘 Enter/Space；一次可展开多个；可深链直达。
+// locals: faqs[]({question, answer}), prefix?(id 前缀)
+const faqs = locals.faqs || [];
+const prefix = locals.prefix || 'faq';
+%><div class="c-faq">
+  <% faqs.forEach((f, i) => { const id = prefix + '-' + i; %>
+  <div class="faq" id="<%= id %>">
+    <h3>
+      <button class="faq-q" type="button" aria-expanded="false" aria-controls="<%= id %>-a" id="<%= id %>-btn">
+        <span><%= f.question %></span>
+        <%- include('svg-icon', { name: 'chevron-down', class: 'faq-icon' }) %>
+      </button>
+    </h3>
+    <div class="faq-a" id="<%= id %>-a" role="region" aria-labelledby="<%= id %>-btn" hidden>
+      <p><%= f.answer %></p>
+    </div>
+  </div>
+  <% }); %>
+</div>

@@ -1,0 +1,43 @@
+<%- include('../partials/head', { page }) %>
+<%
+const a = page.author || {};
+%>
+<section class="section">
+  <div class="wrap">
+    <%- include('../partials/breadcrumb', { items: [{ label: 'Authors' }, { label: a.name }] }) %>
+  </div>
+</section>
+
+<section class="author-hero">
+  <div class="wrap author-hero__inner">
+    <%- include('../partials/img', { src: a.avatar || '', alt: a.name, width: 96, height: 96, ratio: '1/1', label: (a.name||'').split(' ').map(w=>w[0]).join('').slice(0,2), tint: '#EEE9FF', tintInk: '#5B32D6' }) %>
+    <div>
+      <span class="eyebrow"><%= a.job_title %></span>
+      <h1><%= a.name %></h1>
+      <p class="lead"><%= a.bio %></p>
+      <div class="author-creds">
+        <% (a.credentials || []).forEach((c) => { %><span class="c-chip"><%- include('../partials/svg-icon', { name: 'check' }) %><%= c %></span><% }); %>
+        <% if (a.testing_hours) { %><span class="c-chip c-chip--ghost"><%- include('../partials/svg-icon', { name: 'clock' }) %><%= a.testing_hours %>+ testing hours</span><% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<% if (page.authored && page.authored.length) { %>
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Articles by <%= a.name.split(' ')[0] %></span>
+      <h2>Guides and reviews</h2>
+    </div>
+    <%- include('../partials/related-guides-card', { articles: page.authored }) %>
+  </div>
+</section>
+<% } else { %>
+<section class="section section--alt">
+  <div class="wrap"><p class="meta">No published articles yet.</p></div>
+</section>
+<% } %>
+
+<%- include('../partials/newsletter') %>
+<%- include('../partials/foot') %>

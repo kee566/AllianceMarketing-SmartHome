@@ -1,0 +1,20 @@
+<%
+// 星级评分（§12.3）：数字 + 星星双表达；半星用 --fill 百分比 clip；role=img + aria-label。
+// locals: product | { score, stars }；showScore（百分制 /10），showNum（5 星数字），size('sm')
+const p = locals.product || {};
+const stars = locals.stars != null ? Number(locals.stars) : productStars(p);
+const score = locals.score != null ? locals.score : p.rating_editorial;
+const pct = starPercent(stars);
+const num = (Math.round(stars * 10) / 10).toFixed(1);
+const labelParts = [];
+if (score != null) labelParts.push(Math.round(Number(score) * 10) / 10 + ' out of 10');
+labelParts.push('Rated ' + num + ' out of 5');
+const cls = 'c-rating' + (locals.size === 'sm' ? ' c-rating--sm' : '');
+%><div class="<%= cls %>" role="img" aria-label="<%= labelParts.join('; ') %>">
+  <% if (locals.showScore !== false && score != null) { %><span class="c-rating__score"><%= (Math.round(Number(score) * 10) / 10).toFixed(1) %></span><% } %>
+  <span class="stars" style="--fill: <%= pct %>%" aria-hidden="true">
+    <span class="stars-bg">★★★★★</span>
+    <span class="stars-fg" style="width:<%= pct %>%">★★★★★</span>
+  </span>
+  <% if (locals.showNum !== false) { %><span class="c-rating__num"><%= num %></span><% } %>
+</div>

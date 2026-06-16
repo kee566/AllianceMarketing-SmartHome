@@ -1,0 +1,16 @@
+<%
+// 移动端 Sticky CTA（§10.10）：底部固定，滚动切换当前产品，aria-live 朗读变化。
+// 初始指向 flagship（picks[0]）；site.js 按 review-block 滚动位置切换。
+const picks = (page && page.picks) || [];
+const first = picks[0] || {};
+%><% if (first && first.affiliate_url) { %>
+<div class="mobile-sticky-cta" data-sticky-cta role="region" aria-label="Top pick action">
+  <div class="mobile-sticky-cta__info">
+    <span class="mobile-sticky-cta__label">Top pick</span>
+    <span class="mobile-sticky-cta__name" data-sticky-name aria-live="polite"><%= first.brand %> <%= first.name %></span>
+  </div>
+  <a class="c-cta c-cta--amazon" href="<%= first.affiliate_url %>" data-sticky-link rel="nofollow sponsored noopener" target="_blank" data-event="sticky_cta_click" data-product="<%= first.id %>" data-brand="<%= first.brand %>" data-cta-position="sticky_cta" data-destination="amazon">
+    <%- include('svg-icon', { name: 'cart' }) %><span>Check Price</span>
+  </a>
+</div>
+<% } %>

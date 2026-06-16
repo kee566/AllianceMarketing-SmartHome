@@ -1,0 +1,50 @@
+<%
+// 外壳 <head>：meta + 字体 + CSS + JSON-LD；<body>：skip-link + 披露条 + header + <main>
+const page = locals.page || {};
+const seo = page.seo || {};
+const canon = site.url + (seo.canonical || '/');
+const ogImg = seo.ogImage ? site.url + seo.ogImage : null;
+const jsonLd = Array.isArray(page.jsonLd) ? page.jsonLd.filter(Boolean) : [];
+%><!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= seo.title || (site.name + ' — ' + site.tagline) %></title>
+  <meta name="description" content="<%= seo.metaDescription || site.description %>">
+  <link rel="canonical" href="<%= canon %>">
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="<%= seo.ogType || 'website' %>">
+  <meta property="og:site_name" content="<%= site.name %>">
+  <meta property="og:title" content="<%= seo.title || site.name %>">
+  <meta property="og:description" content="<%= seo.metaDescription || site.description %>">
+  <meta property="og:url" content="<%= canon %>">
+  <% if (ogImg) { %><meta property="og:image" content="<%= ogImg %>"><% } %>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<%= seo.title || site.name %>">
+  <meta name="twitter:description" content="<%= seo.metaDescription || site.description %>">
+
+  <!-- 字体方案 A：Inter（正文/UI）+ Newsreader（衬线标题）；preload 2 字重 + display=swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:wght@600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Newsreader:wght@600;700&display=swap"></noscript>
+
+  <!-- CSS（tokens → base → components → pages） -->
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/base.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <link rel="stylesheet" href="/static/css/pages.css">
+
+  <!-- JSON-LD 结构化数据 -->
+  <% jsonLd.forEach((s) => { %>
+  <script type="application/ld+json"><%= JSON.stringify(s) %></script>
+  <% }); %>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <%- include('disclosure-bar') %>
+  <%- include('header') %>
+  <main id="main" tabindex="-1">

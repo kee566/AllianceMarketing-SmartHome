@@ -1,0 +1,9 @@
+<%
+// Hero Jump Nav（§12.11）：Ghost 按钮横向排列；当前章节 IntersectionObserver 高亮（aria-current）。
+// locals: items[{label, href}]
+const items = locals.items || [];
+%><nav class="c-hero-jump" aria-label="Jump to section">
+  <% items.forEach((it) => { %>
+  <a class="c-cta c-cta--ghost" href="<%= it.href %>" data-event="hero_jump_click"><%= it.label %></a>
+  <% }); %>
+</nav>

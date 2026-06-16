@@ -1,0 +1,160 @@
+<%- include('../partials/head', { page }) %>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><%= site.tagline %></span>
+      <h1>Find the right smart home gear for your home.</h1>
+      <p class="hero-sub">Expert buying guides, hands-on comparisons, and Amazon-friendly picks for security, cleaning, energy savings, and everyday automation.</p>
+      <div class="hero-ctas">
+        <%- include('../partials/cta-button', { variant: 'primary', href: '#top-picks', label: 'See Best Picks', icon: 'star', event: 'hero_jump_click' }) %>
+        <%- include('../partials/cta-button', { variant: 'secondary', href: '#guides', label: 'Explore Buying Guides', icon: 'arrow-right' }) %>
+      </div>
+      <div class="hero-trust">
+        <span><%- include('../partials/svg-icon', { name: 'check' }) %>Updated 2026</span>
+        <span><%- include('../partials/svg-icon', { name: 'check' }) %>Independently tested</span>
+        <span><%- include('../partials/svg-icon', { name: 'check' }) %>100+ products compared</span>
+      </div>
+      <%- include('../partials/hero-jump-nav', { items: page.heroJump }) %>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <%- include('../partials/img', { src: '', alt: '', width: 720, height: 480, ratio: '3/2', label: 'Smart home', sub: 'Security · Cleaning · Energy', tint: '#EEE9FF', tintInk: '#5B32D6', lazy: false }) %>
+    </div>
+  </div>
+</section>
+
+<!-- TOP PICKS -->
+<section class="section section--alt" id="top-picks">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Top Picks</span>
+      <h2>Our editors' favorite smart home gear</h2>
+      <p>The highest-rated picks across security, cleaning, and energy — each tested for real homes, not spec sheets.</p>
+    </div>
+    <div class="grid-cards">
+      <% (page.featuredPicks || []).forEach((p) => { %>
+      <%- include('../partials/product-card', { product: p, ctaPosition: 'top_picks_card' }) %>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK COMPARISON -->
+<section class="section" id="comparison">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Quick Comparison</span>
+      <h2>Compare the top picks side by side</h2>
+      <p>Award, best-for, price tier, compatibility, and rating at a glance.</p>
+    </div>
+    <%- include('../partials/comparison-table', { products: page.comparison }) %>
+  </div>
+</section>
+
+<!-- THREE CATEGORIES -->
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Browse by category</span>
+      <h2>Three problems smart home solves best</h2>
+    </div>
+    <div class="grid-3">
+      <% (page.tops || []).forEach((t) => { const c = t.category; const iconMap = { 'smart-home-security':'shield', 'smart-cleaning-robots':'robot', 'smart-energy-automation':'bolt' }; %>
+      <article class="c-catcard">
+        <span class="c-catcard__ico" aria-hidden="true"><%- include('../partials/svg-icon', { name: iconMap[c.id] || 'sparkles' }) %></span>
+        <h3><%= c.name_en %> <span class="c-catcard__zh"><%= c.name_zh %></span></h3>
+        <p><%= c.description %></p>
+        <ul class="c-catcard__sub">
+          <% (t.children || []).slice(0, 4).forEach((ch) => { %>
+          <li><a href="/<%= c.slug %>/<%= ch.slug %>/"><%= ch.name_en %></a></li>
+          <% }); %>
+        </ul>
+        <%- include('../partials/cta-button', { variant: 'secondary', href: '/' + c.slug + '/', label: 'Explore ' + c.name_en, icon: 'arrow-right', event: 'category_card_click', category: c.id, sm: true }) %>
+      </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED REVIEWS -->
+<section class="section" id="guides">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Featured Reviews</span>
+      <h2>Buying guides people actually use</h2>
+      <p>Clear picks, honest pros and cons, and no pressure to overspend.</p>
+    </div>
+    <%- include('../partials/related-guides-card', { articles: page.featured }) %>
+  </div>
+</section>
+
+<!-- STARTER KITS -->
+<section class="section section--alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Smart Home Starter Kits</span>
+      <h2>Bundle the right gear for your home</h2>
+      <p>Curated kits for the most common household situations — with budgets and compatibility notes.</p>
+    </div>
+    <div class="grid-cards">
+      <% (page.starterKits || []).forEach((k) => { %>
+      <article class="c-kitcard">
+        <span class="c-kitcard__price"><%= k.price %></span>
+        <h3><%= k.title %></h3>
+        <p class="c-kitcard__zh"><%= k.zh %></p>
+        <p><%= k.desc %></p>
+      </article>
+      <% }); %>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE TESTED + WHY TRUST -->
+<section class="section" id="how-we-tested">
+  <div class="wrap">
+    <div class="how-grid">
+      <div class="how-col">
+        <span class="eyebrow">How We Tested</span>
+        <h2>Our review process</h2>
+        <ol class="how-steps">
+          <% (page.howWeTested || []).forEach((s) => { %>
+          <li>
+            <strong><%= s.step %></strong>
+            <span class="meta"><%= s.zh %></span>
+            <p><%= s.desc %></p>
+          </li>
+          <% }); %>
+        </ol>
+      </div>
+      <aside class="how-trust">
+        <span class="eyebrow">Why Trust Us</span>
+        <h2>Independent by design</h2>
+        <ul class="trust-stats">
+          <% (page.trust || []).forEach((t) => { %>
+          <li><span class="trust-stats__num"><%= t.value %></span><span><%= t.label %></span></li>
+          <% }); %>
+        </ul>
+        <p class="meta">We never accept manufacturer payment for rankings. Every Amazon link is an affiliate link, clearly disclosed. Picks are re-checked every quarter.</p>
+        <%- include('../partials/cta-button', { variant: 'ghost', href: '/disclosure/', label: 'Read our disclosure', icon: 'arrow-right', sm: true }) %>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- DEALS -->
+<section class="section section--alt" id="deals">
+  <div class="wrap section-head text-center" style="margin-inline:auto">
+    <span class="eyebrow">Deals</span>
+    <h2>Smart home deals worth checking</h2>
+    <p>We do not track live prices, but these categories see the best routine discounts.</p>
+  </div>
+  <div class="wrap cluster" style="justify-content:center">
+    <% (page.tops || []).forEach((t) => { %>
+    <%- include('../partials/cta-button', { variant: 'secondary', href: '/' + t.category.slug + '/', label: t.category.name_en + ' deals', icon: 'trending', event: 'category_card_click', category: t.category.id }) %>
+    <% }); %>
+  </div>
+</section>
+
+<%- include('../partials/newsletter') %>
+<%- include('../partials/foot') %>

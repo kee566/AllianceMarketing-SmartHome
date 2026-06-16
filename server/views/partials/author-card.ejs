@@ -1,0 +1,26 @@
+<%
+// Author / E-E-A-T 卡（§12.4）：头像 + 姓名（可点进作者页）+ 资质 + 测试小时 + 复审。
+// locals: author, reviewer?
+const a = locals.author || {};
+const r = locals.reviewer || null;
+const showAuthor = a && a.name;
+%><% if (showAuthor) { %>
+<div class="c-author-card">
+  <div class="c-author-card__avatars">
+    <%- include('img', { src: a.avatar || '', alt: a.name, width: 56, height: 56, ratio: '1/1', label: (a.name||'').split(' ').map(w=>w[0]).join('').slice(0,2), tint: '#EEE9FF', tintInk: '#5B32D6' }) %>
+    <% if (r && r.name) { %><%- include('img', { src: r.avatar || '', alt: r.name, width: 40, height: 40, ratio: '1/1', label: (r.name||'').split(' ').map(w=>w[0]).join('').slice(0,2), tint: '#E7F4EC', tintInk: '#1B873F' }) %><% } %>
+  </div>
+  <div class="c-author-card__meta">
+    <p class="c-author-card__byline">
+      By <% if (a.slug) { %><a href="/authors/<%= a.slug %>/" data-event="author_click" data-article="<%= a.slug %>"><%= a.name %></a><% } else { %><%= a.name %><% } %><% if (a.job_title) { %>, <span class="c-author-card__role"><%= a.job_title %></span><% } %>
+    </p>
+    <% if (r && r.name) { %><p class="c-author-card__cred">Reviewed by <% if (r.slug) { %><a href="/authors/<%= r.slug %>/"><%= r.name %></a><% } else { %><%= r.name %><% } %></p><% } %>
+    <% if (a.testing_hours) { %><p class="c-author-card__cred"><%= a.testing_hours %>+ hands-on testing hours</p><% } %>
+    <% if (a.credentials && a.credentials.length) { %>
+    <ul class="c-author-card__creds">
+      <% a.credentials.slice(0, 3).forEach((c) => { %><li><%- include('svg-icon', { name: 'check' }) %><span><%= c %></span></li><% }); %>
+    </ul>
+    <% } %>
+  </div>
+</div>
+<% } %>

@@ -1,0 +1,31 @@
+<%- include('../partials/head', { page }) %>
+<section class="section">
+  <div class="wrap">
+    <%- include('../partials/breadcrumb', { items: [{ label: 'About' }] }) %>
+    <header class="page-title" style="margin-top:24px">
+      <span class="eyebrow">About Us</span>
+      <h1>We help families choose smart home gear with confidence.</h1>
+    </header>
+    <div class="prose lead"><p><%= site.name %> is an independent smart home review site. We research, compare, and explain security cameras, robot vacuums, smart locks, thermostats, and more — so you can pick the right device for your home without overpaying for features you will not use.</p></div>
+
+    <div class="prose" style="margin-top:32px">
+      <h2>What we do</h2>
+      <p>Our editors focus on three areas where smart home tech solves real problems: security and access, cleaning and chores, and energy and automation. For every category we publish hands-on buying guides, "Best of" lists, and head-to-head comparisons.</p>
+
+      <h2>How we make money</h2>
+      <p>This site participates in the Amazon Associates Program. When you buy through our links, we may earn a commission at no extra cost to you. This never changes our rankings — we recommend what we believe is best for each use case. See our <a href="/disclosure/">affiliate disclosure</a> for the full details.</p>
+
+      <h2>Our review process</h2>
+      <ul>
+        <li>We research real household use cases before comparing specs.</li>
+        <li>We verify ecosystem compatibility — Alexa, Google Home, Apple Home, Matter, and Thread.</li>
+        <li>We explain trade-offs, long-term costs, and who each pick is (and is not) for.</li>
+        <li>We re-check prices, availability, and accuracy every quarter.</li>
+      </ul>
+
+      <h2>Get in touch</h2>
+      <p>Questions, corrections, or product suggestions? Visit our <a href="/contact/">contact page</a>. Spot something outdated? Let us know — accuracy matters more than pride.</p>
+    </div>
+  </div>
+</section>
+<%- include('../partials/foot') %>

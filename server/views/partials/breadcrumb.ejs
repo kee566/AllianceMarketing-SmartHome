@@ -1,0 +1,12 @@
+<% // 面包屑：items = [{ label, href? }]，末项 aria-current=page %>
+<nav class="c-breadcrumb" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="/">Home</a></li>
+    <% (locals.items || []).forEach((it, i) => { const last = i === (locals.items || []).length - 1; %>
+    <li>
+      <% if (it.href && !last) { %><a href="<%= it.href %>"><%= it.label %></a><% } else { %>
+      <span aria-current="page"><%= it.label %></span><% } %>
+    </li>
+    <% }); %>
+  </ol>
+</nav>

@@ -1,0 +1,11 @@
+<%
+// Social share（§10.4）：复制链接 + 分享，全部带 aria-label；图标按钮 ≥44px（padding 扩展）。
+%><div class="c-share" aria-label="Share this article">
+  <span class="c-share__label">Share</span>
+  <button class="c-share__btn" type="button" data-share-copy aria-label="Copy link to this article">
+    <%- include('svg-icon', { name: 'copy' }) %><span>Copy link</span>
+  </button>
+  <button class="c-share__btn" type="button" data-share aria-label="Share this article">
+    <%- include('svg-icon', { name: 'share' }) %><span>Share</span>
+  </button>
+</div>

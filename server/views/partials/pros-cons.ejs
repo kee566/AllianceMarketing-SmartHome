@@ -1,0 +1,21 @@
+<%
+// Pros & Cons（§12.5）：颜色 + 图标 + 文字三重编码。绿底 ✓ / 红底 ✕。
+// locals: pros[], cons[]
+const pros = locals.pros || [];
+const cons = locals.cons || [];
+%><div class="c-pros-cons">
+  <div class="c-pros">
+    <h4>Pros <span class="vh">优点</span></h4>
+    <ul>
+      <% pros.forEach((t) => { %><li><%- include('svg-icon', { name: 'check' }) %><span><%= t %></span></li><% }); %>
+      <% if (!pros.length) { %><li class="meta">No major pros listed.</li><% } %>
+    </ul>
+  </div>
+  <div class="c-cons">
+    <h4>Cons <span class="vh">缺点</span></h4>
+    <ul>
+      <% cons.forEach((t) => { %><li><%- include('svg-icon', { name: 'cross' }) %><span><%= t %></span></li><% }); %>
+      <% if (!cons.length) { %><li class="meta">No major cons listed.</li><% } %>
+    </ul>
+  </div>
+</div>

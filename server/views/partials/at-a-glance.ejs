@@ -1,0 +1,13 @@
+<%
+// At-a-Glance 快选框（§12.7）：Best for X 图标框，Ghost 按钮跳锚；颜色 + 文字双重编码。
+// locals: items[{label, icon, anchor, sub}]
+const items = locals.items || [];
+%><nav class="c-at-a-glance" aria-label="Best for quick picks">
+  <% items.forEach((it) => { %>
+  <a class="glance-box" href="#<%= it.anchor %>" data-event="at_a_glance_click" data-product="<%= it.anchor %>">
+    <span class="glance-ico" aria-hidden="true"><%- include('svg-icon', { name: it.icon || 'sparkles' }) %></span>
+    <span class="glance-title"><%= it.label %></span>
+    <% if (it.sub) { %><span class="glance-sub"><%= it.sub %></span><% } %>
+  </a>
+  <% }); %>
+</nav>

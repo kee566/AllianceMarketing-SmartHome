@@ -1,0 +1,11 @@
+<%
+// Award 徽章（§12.2）：颜色 + 文字双重编码（绝不只靠颜色）。
+// locals: award(string), sm?
+const award = locals.award || 'Top Pick';
+let variant = 'overall';
+if (/value|budget/i.test(award)) variant = 'value';
+else if (/premium/i.test(award)) variant = 'premium';
+else if (/best for|without|matter|apple|alexa|renter|apartment|pet|battery/i.test(award)) variant = 'special';
+const icon = variant === 'value' ? 'wallet' : variant === 'premium' ? 'star' : variant === 'special' ? 'sparkles' : 'check';
+const cls = 'c-award-badge c-award-badge--' + variant + (locals.sm ? ' c-award-badge--sm' : '');
+%><span class="<%= cls %>"><%- include('svg-icon', { name: icon }) %><span><%= award %></span></span>

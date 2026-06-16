@@ -1,0 +1,12 @@
+<%
+// Sticky TOC（§12.10）：桌面侧栏 / 移动折叠；IntersectionObserver 高亮 aria-current；点击平滑滚动+聚焦。
+// locals: items[{label, href}]
+const items = locals.items || [];
+%><nav class="c-toc" aria-label="On this page">
+  <p class="c-toc__title">On this page</p>
+  <ul>
+    <% items.forEach((it) => { %>
+    <li><a href="<%= it.href %>"><%= it.label %></a></li>
+    <% }); %>
+  </ul>
+</nav>

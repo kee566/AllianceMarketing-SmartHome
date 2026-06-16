@@ -1,0 +1,16 @@
+<%
+// Related Guides Card（§12.12）：图 + 标题 + 描述；整卡可点；lazy 图 + aspect-ratio。
+// locals: articles[]（已发布文章摘要）
+const articles = locals.articles || [];
+%><div class="grid-3 c-related">
+  <% articles.forEach((a) => { const cat = (a.category_id || '').replace(/-/g, ' '); %>
+  <a class="c-related-card" href="/<%= a.slug %>/" data-event="related_guide_click" data-article="<%= a.slug %>">
+    <%- include('img', { src: (a.seo && a.seo.og_image) || '', alt: a.title, width: 400, height: 225, ratio: '16/9', label: a.title, sub: 'Buying guide', tint: '#EEE9FF', lazy: true }) %>
+    <div class="c-related-card__body">
+      <span class="eyebrow"><%= a.category_id ? a.category_id.replace(/-/g, ' ') : 'Guide' %></span>
+      <h3><%= a.title %></h3>
+      <p><%= a.intro %></p>
+    </div>
+  </a>
+  <% }); %>
+</div>

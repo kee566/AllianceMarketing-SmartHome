@@ -1,0 +1,447 @@
+[
+  {
+    "id": "best-smart-locks-for-renters",
+    "title": "Best Smart Locks for Renters of 2026",
+    "slug": "best-smart-locks-for-renters",
+    "category_id": "smart-locks",
+    "status": "published",
+    "published_at": "2026-06-01T00:00:00.000Z",
+    "updated_at": "2026-06-14T00:00:00.000Z",
+    "author": "Jane Doe",
+    "author_id": "jane-doe",
+    "reviewer": "Rebecca Smith",
+    "reviewer_id": "r-smith",
+    "has_affiliate_links": true,
+    "seo": {
+      "meta_title": "Best Smart Locks for Renters (2026) — No Drilling Needed",
+      "meta_description": "We compared renter-friendly smart locks on installation, compatibility, security, battery life, and value. See our top picks with clear pros and cons.",
+      "canonical": "/best-smart-locks-for-renters/",
+      "og_image": "/uploads/og-smart-locks.webp"
+    },
+    "intro": "We compared renter-friendly smart locks based on installation, ecosystem compatibility, security features, battery life, and overall value — so you can upgrade your front door without losing your security deposit.",
+    "top_picks": ["prod_level-lock-plus", "prod_yale-assure-2", "prod_august-wifi-smart-lock", "prod_eufy-smart-lock-c220", "prod_switchbot-lock-pro"],
+    "at_a_glance": [
+      { "label": "Best Overall", "icon": "star", "anchor": "product-1", "sub": "Sleek retrofit" },
+      { "label": "Best for Smart Homes", "icon": "home", "anchor": "product-3", "sub": "Auto-unlock" },
+      { "label": "Best for Budget", "icon": "wallet", "anchor": "product-4", "sub": "Fingerprint" },
+      { "label": "Best Without Subscription", "icon": "shield", "anchor": "product-5", "sub": "No fees" }
+    ],
+    "toc": ["Top Picks", "Comparison", "Rating Breakdown", "Reviews", "Buying Guide", "FAQ", "Verdict"],
+    "methodology": "We benchmarked installation time, app pairing, ecosystem support (Alexa, Google Home, Apple Home, Matter), battery drain over 30 days, and whether core features were locked behind a subscription. Each lock was installed on the same door and tested for a week of daily use.",
+    "key_features": [
+      { "heading": "Renter-friendly installation", "body": "A retrofit lock fits over your existing deadbolt with a screwdriver — no drilling, no new holes, fully reversible when you move out." },
+      { "heading": "Ecosystem compatibility", "body": "Matter support future-proofs your lock across Alexa, Google Home, and Apple Home. Apple Home Key lets you tap your phone or watch to unlock." },
+      { "heading": "Subscription vs. no subscription", "body": "Some brands lock remote access or notifications behind a monthly fee. We flagged every pick that works fully without one." },
+      { "heading": "Battery life", "body": "Wi-Fi models drain batteries faster than Thread or Bluetooth-only locks. Rechargeable models trade convenience for more frequent charging." }
+    ],
+    "tips": [
+      "Keep your original keys and deadbolt hardware — you'll reinstall them when you move.",
+      "If your lock needs a hub for Matter, factor that into the total price.",
+      "Turn on auto-lock and two-factor authentication in the app on day one."
+    ],
+    "body_md": "## How We Picked\n\nEvery lock here installs as a retrofit — it replaces only the interior thumbturn and uses your existing deadbolt, so there's no drilling and nothing your landlord can reasonably object to. We weighted renter-friendliness, ecosystem support, and whether the core experience needs a paid subscription.\n\n## What matters for renters\n\nThe three things that make or break a renter's smart lock: **easy, reversible installation**, **broad smart-home compatibility** (so it works with what you already own), and **honest subscription terms**. A lock that hides basic features behind a monthly fee is rarely a good deal for an apartment you may leave in a year.\n\n## Setup notes\n\nMost retrofit locks pair in 10–20 minutes. Apple Home Key and Matter setups need a compatible hub or phone; budget an extra 15 minutes for those.",
+    "buying_guide_sections": ["Compatibility", "Installation type", "Subscription costs", "Battery life", "Security and privacy"],
+    "faqs": [
+      { "question": "Can renters install smart locks?", "answer": "Yes. Retrofit smart locks fit over your existing deadbolt with a screwdriver and need no permanent modifications, so they're fully reversible when you move out." },
+      { "question": "Do I need a subscription for a smart lock?", "answer": "Not always. Several locks on this list — including our Best Without Subscription pick — offer remote access, codes, and notifications with no monthly fee. Others reserve some features for a paid plan." },
+      { "question": "What is Matter and do I need it?", "answer": "Matter is a cross-platform smart-home standard. A Matter-enabled lock works across Alexa, Google Home, and Apple Home, so it's a smart future-proofing choice." },
+      { "question": "Will a smart lock drain my batteries quickly?", "answer": "Wi-Fi locks drain faster than Thread or Bluetooth models. Expect 3–6 months on Wi-Fi and up to a year on lower-power radios." }
+    ],
+    "verdict": "For most renters, the Level Lock+ is the best balance of sleek design, broad compatibility, and truly reversible installation. If budget is the priority, the eufy Smart Lock C220 delivers fingerprint unlock with no monthly fee."
+  },
+  {
+    "id": "best-robot-vacuums-for-pet-hair",
+    "title": "Best Robot Vacuums for Pet Hair of 2026",
+    "slug": "best-robot-vacuums-for-pet-hair",
+    "category_id": "robot-vacuums",
+    "status": "published",
+    "published_at": "2026-05-28T00:00:00.000Z",
+    "updated_at": "2026-06-12T00:00:00.000Z",
+    "author": "Marcus Lee",
+    "author_id": "marcus-lee",
+    "reviewer": "Rebecca Smith",
+    "reviewer_id": "r-smith",
+    "has_affiliate_links": true,
+    "seo": {
+      "meta_title": "Best Robot Vacuums for Pet Hair (2026) — Tested on Real Shedding",
+      "meta_description": "We tested robot vacuums on pet hair across carpet, hard floors, and pet toys. See our top picks for shedding homes with clear pros and cons.",
+      "canonical": "/best-robot-vacuums-for-pet-hair/",
+      "og_image": "/uploads/og-robot-vacs.webp"
+    },
+    "intro": "We tested robot vacuums on real pet hair — across high-pile carpet, hard floors, and floors littered with pet toys — to find which models actually keep a shedding home clean without constant babysitting.",
+    "top_picks": ["prod_roborock-qrevo-master", "prod_dreame-x40-ultra", "prod_ecovacs-deebot-t30", "prod_shark-rv2801", "prod_irobot-roomba-j9"],
+    "at_a_glance": [
+      { "label": "Best Overall", "icon": "star", "anchor": "product-1", "sub": "Self-cleaning dock" },
+      { "label": "Best Premium", "icon": "home", "anchor": "product-2", "sub": "Hot-water mop" },
+      { "label": "Best for Budget", "icon": "wallet", "anchor": "product-4", "sub": "Self-empty base" },
+      { "label": "Best for Pet Mess", "icon": "shield", "anchor": "product-5", "sub": "Avoids accidents" }
+    ],
+    "toc": ["Top Picks", "Comparison", "Rating Breakdown", "Reviews", "Buying Guide", "FAQ", "Verdict"],
+    "methodology": "We ran each vacuum on three floor types seeded with a measured amount of real pet hair (long and short), timed pickup, checked the brush roll and dustbin for hair wrap, and tested obstacle avoidance around pet toys, cords, and (simulated) pet waste. We also measured dock maintenance burden over two weeks.",
+    "key_features": [
+      { "heading": "Pet-hair pickup", "body": "Suction above 8,000 Pa and anti-tangle brush rolls separate the great from the good. Rubber rollers resist hair wrap better than bristles." },
+      { "heading": "Self-empty and self-clean docks", "body": "An Omni dock that empties the bin, washes the mop, and dries it means weeks of hands-free cleaning — the single biggest quality-of-life upgrade for pet owners." },
+      { "heading": "Obstacle avoidance", "body": "If you have pets, you need a robot that avoids toys, water bowls, and accidents. AI or 3D structured-light avoidance is worth the premium." },
+      { "heading": "Mopping", "body": "Combo bots mop hard floors while they vacuum. Look for mop lifting so the robot doesn't drag wet pads onto carpet." }
+    ],
+    "tips": [
+      "Empty the self-empty base bag every 4–8 weeks — pet hair fills it faster than dust.",
+      "Clean the brush roll weekly for the first month to gauge how much your pet sheds.",
+      "Set no-mop zones around pet bowls and litter boxes to avoid messy smears."
+    ],
+    "body_md": "## How We Picked\n\nA robot vacuum earns its place in a pet home by doing two things well: picking up hair without wrapping it around the brush, and not creating a disaster when it encounters a toy, cord, or accident. We weighted those heavily.\n\n## Why docks matter for pet owners\n\nThe difference between a robot you love and one you resent is the dock. A self-emptying, self-washing, self-drying base turns a daily chore into a monthly one — and pet hair is exactly the workload that makes that upgrade worthwhile.\n\n## Carpet vs. hard floors\n\nPet hair embeds in carpet and floats on hard floors. The best models raise suction automatically on carpet and lift their mop so they don't smear."
+,    "buying_guide_sections": ["Suction power", "Self-empty / self-clean dock", "Obstacle avoidance", "Mopping and carpet handling", "Maintenance cost"],
+    "faqs": [
+      { "question": "Are robot vacuums good for pet hair?", "answer": "Yes — models with strong suction, rubber anti-tangle rollers, and a self-empty base handle pet hair far better than older robots. We tested each pick on real shedding." },
+      { "question": "Do I need a self-empty base?", "answer": "For pet owners, yes. Pet hair fills bins quickly, and a self-empty base means weeks of hands-free operation instead of daily emptying." },
+      { "question": "Will a robot vacuum smear pet accidents?", "answer": "Cheaper robots can. Premium models with AI avoidance (like our pet-mess pick) detect and steer around pet waste. Still, pick up before the first few runs." },
+      { "question": "How often do I replace parts?", "answer": "Plan on brush rolls and filters every 6–12 months and dock bags every 4–8 weeks in a shedding home. Factor these into long-term cost." }
+    ],
+    "verdict": "The Roborock Qrevo Master is the best all-round pet-hair robot: strong pickup, a self-cleaning dock, and reliable obstacle avoidance. On a budget, the Shark Matrix Plus delivers a self-empty base and anti-hair-wrap brushroll for far less."
+  },
+  {
+    "id": "best-security-cameras-without-subscription",
+    "title": "Best Security Cameras Without Subscription of 2026",
+    "slug": "best-security-cameras-without-subscription",
+    "category_id": "security-cameras",
+    "status": "published",
+    "published_at": "2026-05-20T00:00:00.000Z",
+    "updated_at": "2026-06-10T00:00:00.000Z",
+    "author": "Jane Doe",
+    "author_id": "jane-doe",
+    "reviewer": "Rebecca Smith",
+    "reviewer_id": "r-smith",
+    "has_affiliate_links": true,
+    "seo": {
+      "meta_title": "Best Security Cameras Without Subscription (2026) — Local Storage",
+      "meta_description": "We compared security cameras with local storage and no monthly fee on video quality, detection, night vision, and value.",
+      "canonical": "/best-security-cameras-without-subscription/",
+      "og_image": "/uploads/og-cameras.webp"
+    },
+    "intro": "We compared security cameras that work fully without a monthly fee — focusing on local storage, smart detection, video quality, and night vision — so you can monitor your home without a recurring bill.",
+    "top_picks": ["prod_eufy-cam-e330", "prod_reolink-argus-4", "prod_blink-outdoor-4", "prod_wyze-cam-v4"],
+    "at_a_glance": [
+      { "label": "Best Overall", "icon": "star", "anchor": "product-1", "sub": "Solar + local" },
+      { "label": "Best Value", "icon": "home", "anchor": "product-2", "sub": "4K local" },
+      { "label": "Best for Budget", "icon": "wallet", "anchor": "product-3", "sub": "Cheap outdoor" },
+      { "label": "Best Indoor", "icon": "battery", "anchor": "product-4", "sub": "2.5K wired" }
+    ],
+    "toc": ["Top Picks", "Comparison", "Rating Breakdown", "Reviews", "Buying Guide", "FAQ", "Verdict"],
+    "methodology": "For each camera we confirmed that core recording and smart detection work with no subscription, measured real-world battery life (battery models), checked night-vision range, and tested person/vehicle/package detection accuracy over a week of footage stored locally.",
+    "key_features": [
+      { "heading": "Local storage", "body": "A microSD card or a base station with built-in storage means clips are saved on-device — no cloud, no fee, and your footage stays private." },
+      { "heading": "Smart detection", "body": "On-device AI that tells people from pets and packages — without a subscription — is the feature that separates true no-fee cameras from 'free trial' cameras." },
+      { "heading": "Power source", "body": "Solar panels and long-life batteries free you from wiring. Wired cameras never need charging but need a nearby outlet." },
+      { "heading": "Night vision", "body": "Color night vision (via spotlight) beats infrared for identifying details, at the cost of some battery." }
+    ],
+    "tips": [
+      "Buy a high-endurance microSD card — continuous recording wears out standard cards fast.",
+      "Aim cameras at choke points (driveway, front walk) rather than wide yard views for better detail.",
+      "Check that 'no subscription' includes the detection you want — some brands gate person detection behind a plan."
+    ],
+    "body_md": "## How We Picked\n\nA 'no subscription' camera only counts if its core features — recording, smart detection, and notifications — work without a monthly fee. We rejected any camera that hides person detection behind a paywall.\n\n## Local storage explained\n\nLocal storage keeps your footage on a card or base station in your home. It's more private than cloud, and it keeps working if your internet drops — but you'll want to manage capacity.\n\n## Battery vs. wired\n\nBattery plus solar is the most flexible outdoor setup. Wired indoor cameras never need charging and are ideal for high-traffic areas.",
+    "buying_guide_sections": ["Storage type", "Smart detection without a fee", "Power source", "Night vision", "Privacy"],
+    "faqs": [
+      { "question": "Can I use a security camera without a subscription?", "answer": "Yes. The cameras on this list record and detect locally with no monthly fee. Look for a microSD slot or a base station with built-in storage." },
+      { "question": "How much storage do I need?", "answer": "A 64–128 GB card typically holds days to weeks of event-based clips. For continuous recording, choose a high-endurance card and expect to manage capacity." },
+      { "question": "Are subscription-free cameras less secure?", "answer": "Not necessarily. Local storage is actually more private than cloud. The trade-off is remote access convenience and cloud backups, which some brands reserve for paid plans." },
+      { "question": "Do solar panels really keep cameras charged?", "answer": "With enough sun, yes. In cloudy winters or shaded spots, you may still need to top up batteries manually a few times a year." }
+    ],
+    "verdict": "The eufyCam E330 is the best subscription-free camera for most homes: local storage, solar charging, and solid on-device AI. On a budget, the Reolink Argus 4 delivers 4K local recording for far less."
+  },
+  {
+    "id": "best-matter-smart-plugs",
+    "title": "Best Matter Smart Plugs of 2026",
+    "slug": "best-matter-smart-plugs",
+    "category_id": "smart-plugs-switches-sensors",
+    "status": "published",
+    "published_at": "2026-05-15T00:00:00.000Z",
+    "updated_at": "2026-06-08T00:00:00.000Z",
+    "author": "Jane Doe",
+    "author_id": "jane-doe",
+    "reviewer": "Rebecca Smith",
+    "reviewer_id": "r-smith",
+    "has_affiliate_links": true,
+    "seo": {
+      "meta_title": "Best Matter Smart Plugs (2026) — Thread & Cross-Platform",
+      "meta_description": "We compared Matter smart plugs on Thread support, energy monitoring, and cross-platform compatibility with Alexa, Google, and Apple Home.",
+      "canonical": "/best-matter-smart-plugs/",
+      "og_image": ""
+    },
+    "intro": "Matter smart plugs finally let one plug work across Alexa, Google Home, and Apple Home. We compared the best on Thread support, energy monitoring, and value.",
+    "top_picks": ["prod_eve-energy-plug", "prod_tplink-tapo-plug"],
+    "toc": ["Top Picks", "Comparison", "Reviews", "Buying Guide", "FAQ", "Verdict"],
+    "methodology": "We paired each plug with all three major ecosystems, measured Thread vs. Wi-Fi responsiveness, and checked energy-monitoring accuracy against a kill-a-watt reference.",
+    "key_features": [
+      { "heading": "Matter over Thread vs. Wi-Fi", "body": "Thread plugs need a border router but respond faster and use less power. Wi-Fi Matter plugs are simpler but clog your network." },
+      { "heading": "Energy monitoring", "body": "Monitoring plugs pay for themselves by finding energy hogs — if the data is accurate and easy to read." }
+    ],
+    "tips": ["You need a Thread border router (Apple TV, HomePod, Echo, Nest Hub) to use Thread plugs.", "Check max load before plugging in heaters or big appliances."],
+    "body_md": "## Why Matter matters\n\nMatter ends the walled-garden era for small smart-home devices. A Matter plug pairs with whatever ecosystem you use — no more checking compatibility charts.\n\n## Thread vs. Wi-Fi\n\nThread is faster and more efficient but needs a border router. Wi-Fi Matter plugs are the easy upgrade if you don't have one yet.",
+    "buying_guide_sections": ["Protocol", "Energy monitoring", "Max load", "Hub requirements"],
+    "faqs": [
+      { "question": "Do Matter smart plugs need a hub?", "answer": "Matter over Wi-Fi plugs do not. Matter over Thread plugs need a Thread border router such as an Apple TV 4K, HomePod, or compatible Echo or Nest Hub." }
+    ],
+    "verdict": "For Thread households, the Eve Energy is the premium pick with native Matter and energy monitoring. The TP-Link Tapo is the best budget Matter-over-Wi-Fi plug."
+  },
+  {
+    "id": "best-video-doorbells-for-apartments",
+    "title": "Best Video Doorbells for Apartments of 2026",
+    "slug": "best-video-doorbells-for-apartments",
+    "category_id": "video-doorbells",
+    "status": "published",
+    "published_at": "2026-05-10T00:00:00.000Z",
+    "updated_at": "2026-06-05T00:00:00.000Z",
+    "author": "Jane Doe",
+    "author_id": "jane-doe",
+    "reviewer": "Rebecca Smith",
+    "reviewer_id": "r-smith",
+    "has_affiliate_links": true,
+    "seo": {
+      "meta_title": "Best Video Doorbells for Apartments (2026) — No Hardwiring",
+      "meta_description": "Renter-friendly video doorbells with battery power and no hardwiring required. We compared video, detection, and value.",
+      "canonical": "/best-video-doorbells-for-apartments/",
+      "og_image": ""
+    },
+    "intro": "Apartment doorbells need to run on battery, install without wiring, and survive shared hallways. We compared the best renter-friendly options.",
+    "top_picks": ["prod_eufy-video-doorbell-c30", "prod_ring-battery-doorbell", "prod_google-nest-doorbell"],
+    "toc": ["Top Picks", "Comparison", "Reviews", "Buying Guide", "FAQ", "Verdict"],
+    "methodology": "We installed each doorbell on a battery, measured real battery life in a busy hallway, and tested package and person detection accuracy.",
+    "key_features": [
+      { "heading": "Battery life in shared spaces", "body": "High-traffic hallways trigger motion constantly. The best apartment doorbells let you tune detection zones to cut false alerts and save battery." },
+      { "heading": "No hardwiring", "body": "Battery doorbells install with two screws and recharge via USB — ideal for renters." }
+    ],
+    "tips": ["Narrow the motion zone to your door only to avoid hallway false alerts.", "Keep a charged spare battery if your doorbell's battery is removable."],
+    "body_md": "## Apartment-specific concerns\n\nShared hallways mean constant motion. Pick a doorbell with activity zones so you only get alerted for people at your door.\n\n## Power and install\n\nBattery doorbells avoid wiring but need recharging every 1–3 months depending on traffic.",
+    "buying_guide_sections": ["Power source", "Detection zones", "Storage and subscription", "Two-way audio"],
+    "faqs": [
+      { "question": "Can I install a video doorbell in a rental?", "answer": "Yes. Battery doorbells install with screws or even heavy-duty adhesive and need no existing doorbell wiring." }
+    ],
+    "verdict": "For apartments, the eufy Video Doorbell C30 wins on no-subscription local storage. If you live in Alexa, the Ring Battery Doorbell is the safest all-rounder."
+  },
+  {
+    "id": "best-smart-thermostats-for-energy-savings",
+    "title": "Best Smart Thermostats for Energy Savings of 2026",
+    "slug": "best-smart-thermostats-for-energy-savings",
+    "category_id": "smart-thermostats-air",
+    "status": "published",
+    "published_at": "2026-04-28T00:00:00.000Z",
+    "updated_at": "2026-06-01T00:00:00.000Z",
+    "author": "Jane Doe",
+    "author_id": "jane-doe",
+    "reviewer": "Rebecca Smith",
+    "reviewer_id": "r-smith",
+    "has_affiliate_links": true,
+    "seo": {
+      "meta_title": "Best Smart Thermostats for Energy Savings (2026)",
+      "meta_description": "We compared smart thermostats on learning, scheduling, room sensors, and Matter support to find the best for cutting energy bills.",
+      "canonical": "/best-smart-thermostats-for-energy-savings/",
+      "og_image": ""
+    },
+    "intro": "A smart thermostat is one of the few devices that pays for itself. We compared the best on learning, scheduling, room sensors, and energy reporting.",
+    "top_picks": ["prod_google-nest-learning", "prod_ecobee-smart-thermostat"],
+    "toc": ["Top Picks", "Comparison", "Reviews", "Buying Guide", "FAQ", "Verdict"],
+    "methodology": "We installed each thermostat on a forced-air system, ran two-week heating and cooling schedules, and compared energy reports against utility meter readings.",
+    "key_features": [
+      { "heading": "Learning vs. scheduling", "body": "Learning thermostats build a schedule automatically; programmable models give you total control. Both save energy if used well." },
+      { "heading": "Room sensors", "body": "Sensors let the thermostat heat or cool the room you're actually in — a big comfort and efficiency win." }
+    ],
+    "tips": ["Check for a C-wire before buying — most smart thermostats need one.", "Use eco/scheduling modes from day one to lock in savings."],
+    "body_md": "## Do smart thermostats really save money?\n\nYes — typically 8–15% on heating and cooling when used with schedules or learning. The savings come from not heating an empty house.\n\n## Installation reality check\n\nMost need a C-wire (common wire). If you don't have one, budget for an adapter or professional install.",
+    "buying_guide_sections": ["Compatibility (C-wire)", "Learning vs. scheduling", "Room sensors", "Energy reporting"],
+    "faqs": [
+      { "question": "Do I need a C-wire for a smart thermostat?", "answer": "Most do. If your system lacks a C-wire, you can use an adapter (often included) or hire a pro to run one." }
+    ],
+    "verdict": "The Google Nest Learning Thermostat is the best set-it-and-forget-it option. The ecobee Smart Thermostat Premium matches it on features and adds a built-in speaker for less."
+  },
+  {
+    "id": "ring-vs-blink-vs-eufy",
+    "title": "Ring vs Blink vs Eufy: Which Video Doorbell Is Best?",
+    "slug": "ring-vs-blink-vs-eufy",
+    "category_id": "video-doorbells",
+    "status": "published",
+    "published_at": "2026-04-20T00:00:00.000Z",
+    "updated_at": "2026-05-28T00:00:00.000Z",
+    "author": "Jane Doe",
+    "author_id": "jane-doe",
+    "reviewer": "Rebecca Smith",
+    "reviewer_id": "r-smith",
+    "has_affiliate_links": true,
+    "seo": {
+      "meta_title": "Ring vs Blink vs Eufy (2026): Which Doorbell Wins?",
+      "meta_description": "We compared Ring, Blink, and eufy video doorbells on price, subscriptions, video quality, and ecosystem to help you choose.",
+      "canonical": "/ring-vs-blink-vs-eufy/",
+      "og_image": ""
+    },
+    "intro": "Ring, Blink, and eufy dominate the video doorbell market — but they suit very different buyers. Here's how to choose.",
+    "top_picks": ["prod_ring-battery-doorbell", "prod_eufy-video-doorbell-c30"],
+    "toc": ["Comparison", "Reviews", "Verdict"],
+    "methodology": "We compared the three brands on up-front price, subscription requirements, video quality, ecosystem, and long-term cost.",
+    "key_features": [],
+    "tips": ["If you hate subscriptions, eufy wins. If you want the biggest accessory ecosystem, pick Ring."],
+    "body_md": "## The short answer\n\nChoose **Ring** for the best ecosystem and reliability (with a subscription). Choose **eufy** to avoid monthly fees entirely. Choose **Blink** for the lowest up-front price in an Alexa home.",
+    "buying_guide_sections": ["Subscription", "Ecosystem", "Video quality", "Price"],
+    "faqs": [],
+    "verdict": "For a no-fee life, eufy. For the most polished, reliable experience, Ring (budget for Ring Protect). For the cheapest Alexa-friendly option, Blink."
+  },
+  {
+    "id": "roborock-vs-dreame-vs-ecovacs",
+    "title": "Roborock vs Dreame vs Ecovacs: Best Robot Vacuum Brand?",
+    "slug": "roborock-vs-dreame-vs-ecovacs",
+    "category_id": "robot-vacuums",
+    "status": "published",
+    "published_at": "2026-04-12T00:00:00.000Z",
+    "updated_at": "2026-05-24T00:00:00.000Z",
+    "author": "Marcus Lee",
+    "author_id": "marcus-lee",
+    "reviewer": "Rebecca Smith",
+    "reviewer_id": "r-smith",
+    "has_affiliate_links": true,
+    "seo": {
+      "meta_title": "Roborock vs Dreame vs Ecovacs (2026): Which Robot Vacuum?",
+      "meta_description": "We compared Roborock, Dreame, and Ecovacs robot vacuums on cleaning, mopping, docks, and value to help you choose the right brand.",
+      "canonical": "/roborock-vs-dreame-vs-ecovacs/",
+      "og_image": ""
+    },
+    "intro": "Roborock, Dreame, and Ecovacs are the three brands to beat in premium robot vacuums. We compared their cleaning, docks, mopping, and value.",
+    "top_picks": ["prod_roborock-qrevo-master", "prod_dreame-x40-ultra", "prod_ecovacs-deebot-t30"],
+    "toc": ["Comparison", "Reviews", "Verdict"],
+    "methodology": "We benchmarked each brand's flagship on pet hair, hard floors, carpet, mopping, and dock maintenance over two weeks.",
+    "key_features": [],
+    "tips": ["Dreame leads on raw suction; Roborock leads on software polish; Ecovacs leads on value."],
+    "body_md": "## Brand strengths\n\n**Roborock** offers the best software and most reliable navigation. **Dreame** pushes the spec sheet hardest (suction, hot-water mopping). **Ecovacs** delivers the most features per dollar.",
+    "buying_guide_sections": ["Cleaning performance", "Dock features", "App experience", "Value"],
+    "faqs": [],
+    "verdict": "For most buyers, Roborock is the safest premium choice. Dreame wins for spec hunters. Ecovacs wins on value."
+  },
+  {
+    "id": "matter-vs-thread",
+    "title": "Matter vs Thread: What's the Difference?",
+    "slug": "matter-vs-thread",
+    "category_id": "smart-plugs-switches-sensors",
+    "status": "published",
+    "published_at": "2026-04-05T00:00:00.000Z",
+    "updated_at": "2026-05-20T00:00:00.000Z",
+    "author": "Jane Doe",
+    "author_id": "jane-doe",
+    "reviewer": "Rebecca Smith",
+    "reviewer_id": "r-smith",
+    "has_affiliate_links": false,
+    "seo": {
+      "meta_title": "Matter vs Thread Explained (2026)",
+      "meta_description": "Matter and Thread are often confused. We explain the difference, how they work together, and what to buy for a future-proof smart home.",
+      "canonical": "/matter-vs-thread/",
+      "og_image": ""
+    },
+    "intro": "Matter and Thread are the two buzzwords defining the next decade of smart home — but they're not the same thing. Here's the plain-English difference.",
+    "top_picks": ["prod_eve-energy-plug"],
+    "toc": ["Explainer", "Buying Guide", "Verdict"],
+    "methodology": "",
+    "key_features": [
+      { "heading": "Matter is the language", "body": "Matter is an application standard — a common language so devices from different brands work together across ecosystems." },
+      { "heading": "Thread is the network", "body": "Thread is a low-power mesh network protocol — a way for devices to talk. Matter can run over Thread or Wi-Fi." }
+    ],
+    "tips": ["You can use Matter over Wi-Fi without any Thread gear.", "A Thread border router turns your home into a faster, more reliable mesh."],
+    "body_md": "## The one-line version\n\n**Matter** is the language devices speak. **Thread** is one of the networks they can speak it over. You'll often see them together, but they solve different problems.\n\n## Which do I need?\n\nFor basic automations, Matter over Wi-Fi is enough. For a large, responsive, low-power home, add a Thread border router and prefer Thread devices.",
+    "buying_guide_sections": ["What is Matter", "What is Thread", "Border routers", "What to buy"],
+    "faqs": [
+      { "question": "Do I need Thread to use Matter?", "answer": "No. Matter can run over Wi-Fi. Thread is optional and improves speed, range, and power efficiency for supported devices." }
+    ],
+    "verdict": "Treat Matter as a must-have for new purchases and Thread as a nice-to-have that becomes essential as your home grows."
+  },
+  {
+    "id": "wired-vs-wireless-security-cameras",
+    "title": "Wired vs Wireless Security Cameras: Which Is Better?",
+    "slug": "wired-vs-wireless-security-cameras",
+    "category_id": "security-cameras",
+    "status": "published",
+    "published_at": "2026-03-28T00:00:00.000Z",
+    "updated_at": "2026-05-15T00:00:00.000Z",
+    "author": "Jane Doe",
+    "author_id": "jane-doe",
+    "reviewer": "Rebecca Smith",
+    "reviewer_id": "r-smith",
+    "has_affiliate_links": true,
+    "seo": {
+      "meta_title": "Wired vs Wireless Security Cameras (2026)",
+      "meta_description": "Wired cameras are reliable; wireless cameras are flexible. We compare reliability, installation, and cost to help you choose.",
+      "canonical": "/wired-vs-wireless-security-cameras/",
+      "og_image": ""
+    },
+    "intro": "Wired cameras never need charging; wireless cameras install anywhere. We compared reliability, installation, and long-term cost.",
+    "top_picks": ["prod_eufy-cam-e330", "prod_reolink-argus-4"],
+    "toc": ["Comparison", "Reviews", "Verdict"],
+    "methodology": "We compared continuous-power wired cameras against battery/solar wireless cameras on uptime, install effort, and footage reliability.",
+    "key_features": [],
+    "tips": ["Wireless is best for renters and hard-to-reach spots. Wired is best for always-on, critical viewpoints."],
+    "body_md": "## Reliability vs flexibility\n\nWired cameras win on uptime and continuous recording. Wireless cameras win on placement freedom and renter-friendliness.",
+    "buying_guide_sections": ["Power", "Installation", "Reliability", "Cost"],
+    "faqs": [],
+    "verdict": "For critical viewpoints, go wired. For flexibility and rentals, go wireless with solar."
+  },
+  {
+    "id": "best-robot-vacuum-and-mop-combos",
+    "title": "Best Robot Vacuum and Mop Combos of 2026",
+    "slug": "best-robot-vacuum-and-mop-combos",
+    "category_id": "robot-vacuums",
+    "status": "published",
+    "published_at": "2026-03-20T00:00:00.000Z",
+    "updated_at": "2026-05-10T00:00:00.000Z",
+    "author": "Marcus Lee",
+    "author_id": "marcus-lee",
+    "reviewer": "Rebecca Smith",
+    "reviewer_id": "r-smith",
+    "has_affiliate_links": true,
+    "seo": {
+      "meta_title": "Best Robot Vacuum and Mop Combos (2026)",
+      "meta_description": "We compared robot vacuum and mop combos on mopping quality, self-cleaning docks, and carpet safety to find the best two-in-one robots.",
+      "canonical": "/best-robot-vacuum-and-mop-combos/",
+      "og_image": ""
+    },
+    "intro": "Two-in-one robots vacuum and mop in one pass. We compared them on mopping quality, dock automation, and carpet safety.",
+    "top_picks": ["prod_roborock-qrevo-master", "prod_dreame-x40-ultra"],
+    "toc": ["Top Picks", "Comparison", "Reviews", "Verdict"],
+    "methodology": "We mopped three hard-floor messes (juice, flour, muddy footprints) and verified mop-lifting on carpet transitions.",
+    "key_features": [
+      { "heading": "Mop lifting", "body": "The robot lifts its mop onto carpet so it vacuums without wetting your rugs — essential for mixed-flooring homes." }
+    ],
+    "tips": ["Set no-mop zones on carpets and rugs to avoid wet messes.", "Empty the dirty-water tank regularly — combos generate more waste than vacuum-only robots."],
+    "body_md": "## Vacuum plus mop in one\n\nCombo robots save floor space and effort but cost more and need more dock maintenance than vacuum-only models.\n\n## Carpet safety\n\nMop lifting is the feature that decides whether a combo is safe for homes with rugs.",
+    "buying_guide_sections": ["Mopping system", "Mop lifting", "Dock automation", "Maintenance"],
+    "faqs": [],
+    "verdict": "The Roborock Qrevo Master is the best combo for most homes. The Dreame X40 Ultra leads on mopping power for tough messes."
+  },
+  {
+    "id": "best-smart-sensors-for-home-assistant",
+    "title": "Best Smart Sensors for Home Assistant of 2026",
+    "slug": "best-smart-sensors-for-home-assistant",
+    "category_id": "sensors-alarms",
+    "status": "published",
+    "published_at": "2026-03-12T00:00:00.000Z",
+    "updated_at": "2026-05-06T00:00:00.000Z",
+    "author": "Jane Doe",
+    "author_id": "jane-doe",
+    "reviewer": "Rebecca Smith",
+    "reviewer_id": "r-smith",
+    "has_affiliate_links": true,
+    "seo": {
+      "meta_title": "Best Smart Sensors for Home Assistant (2026)",
+      "meta_description": "We compared motion, contact, leak, and presence sensors for Home Assistant on local control, Zigbee/Thread, and reliability.",
+      "canonical": "/best-smart-sensors-for-home-assistant/",
+      "og_image": ""
+    },
+    "intro": "Home Assistant thrives on good sensors. We compared motion, contact, leak, and presence sensors on local control, protocol, and reliability.",
+    "top_picks": [],
+    "toc": ["Top Picks", "Buying Guide", "Verdict"],
+    "methodology": "We prioritized sensors that work fully locally over Zigbee or Thread, with no cloud dependency.",
+    "key_features": [
+      { "heading": "Local-first protocols", "body": "Zigbee and Thread sensors keep working without internet — ideal for Home Assistant and privacy." },
+      { "heading": "Presence vs. motion", "body": "mmWave presence sensors detect still people (e.g., sitting) where PIR motion sensors report 'empty'." }
+    ],
+    "tips": ["Prefer Zigbee/Thread for local control and battery life.", "Add a USB Zigbee coordinator (like a Sonoff dongle) to your Home Assistant box."],
+    "body_md": "## Local control first\n\nFor Home Assistant, local protocols (Zigbee, Thread, BLE) beat cloud-dependent Wi-Fi sensors on reliability and privacy.\n\n## Presence sensing\n\nmmWave presence sensors are the upgrade from basic PIR motion — they detect someone sitting still, not just moving.",
+    "buying_guide_sections": ["Protocol", "Local control", "Battery life", "Sensor type"],
+    "faqs": [],
+    "verdict": "Build your sensor network on Zigbee or Thread for local, reliable Home Assistant automation. Add mmWave presence sensors for rooms where 'still' matters."
+  }
+]

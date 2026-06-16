@@ -1,0 +1,29 @@
+<%
+// 图片或占位：启动期 AVAILABLE_IMAGES 集合中有真图则用 <img>，否则内联 SVG 占位。
+// 用法：include('img', { src, alt, width, height, ratio:'4/3', label:'Brand Model', tint:'#EEE9FF', lazy:true })
+const src = locals.src || '';
+const alt = locals.alt || '';
+const width = locals.width || 600;
+const height = locals.height || 450;
+const ratio = locals.ratio || (width + ' / ' + height);
+const label = locals.label || '';
+const sub = locals.sub || '';
+const tint = locals.tint || '#EEE9FF';
+const tintInk = locals.tintInk || '#5B32D6';
+const lazy = locals.lazy !== false; // 默认 lazy；hero 显式传 lazy:false
+const available = typeof AVAILABLE_IMAGES !== 'undefined' && AVAILABLE_IMAGES.has(src);
+if (available) {
+%><img src="<%= src %>" alt="<%= alt %>" width="<%= width %>" height="<%= height %>" style="aspect-ratio:<%= ratio %>;object-fit:cover" loading="<%= lazy ? 'lazy' : 'eager' %>" decoding="async"><%
+} else {
+%><svg class="ph" role="img" aria-label="<%= alt %>" width="<%= width %>" height="<%= height %>" viewBox="0 0 <%= width %> <%= height %>" style="aspect-ratio:<%= ratio %>;background:<%= tint %>;color:<%= tintInk %>" preserveAspectRatio="xMidYMid meet">
+  <rect width="<%= width %>" height="<%= height %>" fill="<%= tint %>"/>
+  <g fill="none" stroke="<%= tintInk %>" stroke-width="<%= Math.round(width/40) %>" stroke-linecap="round" stroke-linejoin="round" opacity="0.5">
+    <rect x="<%= width*0.36 %>" y="<%= height*0.30 %>" width="<%= width*0.28 %>" height="<%= height*0.22 %>" rx="<%= width*0.03 %>"/>
+    <circle cx="<%= width*0.42 %>" cy="<%= height*0.40 %>" r="<%= width*0.03 %>"/>
+    <path d="M<%= width*0.36 %> <%= height*0.52 %> L<%= width*0.46 %> <%= height*0.42 %> L<%= width*0.55 %> <%= height*0.52 %> L<%= width*0.64 %> <%= height*0.43 %>"/>
+  </g>
+  <% if (label) { %><text x="50%" y="<%= height*0.70 %>" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="<%= Math.round(width/22) %>" font-weight="700" fill="<%= tintInk %>"><%= label %></text><% } %>
+  <% if (sub) { %><text x="50%" y="<%= height*0.80 %>" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="<%= Math.round(width/32) %>" fill="<%= tintInk %>" opacity="0.7"><%= sub %></text><% } %>
+</svg><%
+}
+%>

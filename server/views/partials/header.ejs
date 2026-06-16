@@ -1,0 +1,96 @@
+<%
+// Header：桌面 Mega Menu（CSS hover + :focus-within 键盘可达）+ 移动抽屉（JS 焦点陷阱）
+// nav = [{ category, children:[cat], guides:[article] }]（来自 res.locals.nav）
+const nav = locals.nav || [];
+const catIcon = { 'smart-home-security':'shield', 'smart-cleaning-robots':'robot', 'smart-energy-automation':'bolt' };
+%>
+<header class="h" role="banner">
+  <div class="wrap h-inner">
+    <a class="h-logo" href="/" aria-label="<%= site.name %> home">
+      <span class="h-logo-mark" aria-hidden="true"><%- include('svg-icon', { name: 'home' }) %></span>
+      <span class="h-logo-text"><%= site.name %><span class="h-logo-sub">Guides</span></span>
+    </a>
+
+    <nav class="h-nav" aria-label="Primary">
+      <ul class="h-nav-list">
+        <% nav.forEach((item) => { const c = item.category; %>
+        <li class="h-nav-item">
+          <a class="h-nav-link" href="/<%= c.slug %>/">
+            <span class="h-nav-en"><%= c.name_en %></span>
+            <span class="h-nav-zh"><%= c.name_zh %></span>
+          </a>
+          <div class="h-mega" role="region" aria-label="<%= c.name_en %> menu">
+            <div class="h-mega-grid">
+              <div class="h-mega-intro">
+                <span class="h-mega-ico" aria-hidden="true"><%- include('svg-icon', { name: catIcon[c.id] || 'sparkles' }) %></span>
+                <p><%= c.description %></p>
+                <a class="c-cta c-cta--secondary" href="/<%= c.slug %>/">Explore <%= c.name_en %> <%- include('svg-icon', { name: 'arrow-right' }) %></a>
+              </div>
+              <div class="h-mega-col">
+                <h4 id="mega-cat-<%= c.slug %>">Categories</h4>
+                <ul aria-labelledby="mega-cat-<%= c.slug %>">
+                  <% (item.children || []).forEach((ch) => { %>
+                  <li><a href="/<%= c.slug %>/<%= ch.slug %>/"><%= ch.name_en %></a></li>
+                  <% }); %>
+                </ul>
+              </div>
+              <div class="h-mega-col">
+                <h4 id="mega-guides-<%= c.slug %>">Popular Guides</h4>
+                <ul aria-labelledby="mega-guides-<%= c.slug %>">
+                  <% (item.guides || []).forEach((g) => { %>
+                  <li><a href="/<%= g.slug %>/"><%= g.title.replace(/ of 2026.*/, '') %></a></li>
+                  <% }); %>
+                  <% if (!(item.guides || []).length) { %><li><a href="/<%= c.slug %>/">See all guides</a></li><% } %>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+        <% }); %>
+        <li class="h-nav-item h-nav-item--static"><a class="h-nav-link" href="/#guides"><span class="h-nav-en">Buying Guides</span></a></li>
+        <li class="h-nav-item h-nav-item--static"><a class="h-nav-link" href="/#deals"><span class="h-nav-en">Deals</span></a></li>
+      </ul>
+    </nav>
+
+    <div class="h-actions">
+      <form class="h-search" role="search" action="/" method="get">
+        <label class="vh" for="h-search-input">Search smart home guides</label>
+        <span class="h-search-ico" aria-hidden="true"><%- include('svg-icon', { name: 'search' }) %></span>
+        <input id="h-search-input" type="search" name="q" placeholder="Search locks, vacuums, cameras…" autocomplete="off">
+        <button class="h-search-btn" type="submit" aria-label="Search"><%- include('svg-icon', { name: 'search' }) %></button>
+      </form>
+      <button class="h-nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+        <%- include('svg-icon', { name: 'menu' }) %>
+      </button>
+    </div>
+  </div>
+
+  <!-- 移动抽屉 -->
+  <div class="h-drawer-scrim" hidden data-drawer-scrim></div>
+  <aside class="h-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu" data-drawer hidden>
+    <div class="h-drawer-head">
+      <span class="h-drawer-title">Menu</span>
+      <button class="h-drawer-close" type="button" aria-label="Close menu" data-drawer-close><%- include('svg-icon', { name: 'cross' }) %></button>
+    </div>
+    <nav class="h-drawer-nav" aria-label="Mobile">
+      <% nav.forEach((item) => { const c = item.category; %>
+      <details class="h-drawer-group">
+        <summary>
+          <span class="h-nav-en"><%= c.name_en %></span>
+          <span class="h-nav-zh"><%= c.name_zh %></span>
+        </summary>
+        <div class="h-drawer-sub">
+          <a href="/<%= c.slug %>/">All <%= c.name_en %></a>
+          <% (item.children || []).forEach((ch) => { %>
+          <a href="/<%= c.slug %>/<%= ch.slug %>/"><%= ch.name_en %></a>
+          <% }); %>
+        </div>
+      </details>
+      <% }); %>
+      <a class="h-drawer-link" href="/#guides">Buying Guides</a>
+      <a class="h-drawer-link" href="/#deals">Deals</a>
+      <a class="h-drawer-link" href="/about/">About</a>
+      <a class="h-drawer-link" href="/contact/">Contact</a>
+    </nav>
+  </aside>
+</header>

@@ -1,0 +1,302 @@
+<%- include('../partials/head', { page }) %>
+<%
+const a = page.article;
+const picks = page.picks || [];
+const flagship = page.flagship || picks[0] || null;
+const chain = page.chain || [];
+const crumbs = chain.map((c) => ({ label: c.name_en, href: '/' + c.slug + '/' })).concat([{ label: a.title.replace(/ of 2026.*/, '') }]);
+const isAff = a.has_affiliate_links;
+%>
+
+<!-- Breadcrumb + Article header -->
+<section class="article-head">
+  <div class="wrap">
+    <%- include('../partials/breadcrumb', { items: crumbs }) %>
+    <div class="article-head__grid">
+      <div class="article-head__main">
+        <span class="eyebrow"><%= (chain[chain.length-1] || {}).name_en || 'Review' %></span>
+        <h1><%= a.title %></h1>
+        <p class="lead"><%= a.intro %></p>
+        <% if (page.author) { %><%- include('../partials/author-card', { author: page.author, reviewer: page.reviewer }) %><% } %>
+        <div class="cluster article-head__meta">
+          <% if (flagship) { %><%- include('../partials/rating-stars', { product: flagship }) %><% } %>
+          <span class="meta"><%- include('../partials/svg-icon', { name: 'clock' }) %> Updated <%= new Date(a.updated_at).toLocaleDateString('en-US', { year:'numeric', month:'long' }) %></span>
+        </div>
+        <div class="article-head__trust">
+          <span><%- include('../partials/svg-icon', { name: 'check' }) %> Expert reviews</span>
+          <span><%- include('../partials/svg-icon', { name: 'check' }) %> Independently researched</span>
+          <span><%- include('../partials/svg-icon', { name: 'check' }) %> 100+ hours of testing</span>
+        </div>
+        <%- include('../partials/social-share') %>
+      </div>
+      <% if (flagship) { %>
+      <aside class="article-head__pick">
+        <span class="article-head__pick-label">Our top pick</span>
+        <%- include('../partials/award-badge', { award: flagship.award }) %>
+        <%- include('../partials/img', { src: flagship.image, alt: flagship.brand + ' ' + flagship.name, width: 400, height: 300, ratio: '4/3', label: flagship.brand, sub: flagship.name }) %>
+        <h2 class="article-head__pick-name"><%= flagship.brand %> <%= flagship.name %></h2>
+        <%- include('../partials/rating-stars', { product: flagship }) %>
+        <%- include('../partials/cta-button', { variant: 'amazon', href: flagship.affiliate_url, label: 'Check Price on Amazon', icon: 'cart', event: 'affiliate_click', product: flagship.id, brand: flagship.brand, category: flagship.category_id, article: a.slug, ctaPosition: 'top_pick_sidebar', destination: 'amazon', block: true }) %>
+        <a class="c-cta c-cta--ghost c-cta--block c-cta--sm" href="#<%= flagship.review_anchor || 'product-1' %>" data-event="top_pick_anchor_click">Read the full review <%- include('../partials/svg-icon', { name: 'arrow-right' }) %></a>
+      </aside>
+      <% } %>
+    </div>
+    <% if (isAff && page.disclosure) { %>
+    <p class="article-disclosure" role="note"><strong>Disclosure:</strong> <%= page.disclosure %></p>
+    <% } %>
+  </div>
+</section>
+
+<% if (picks.length) { %>
+<!-- Top Picks Summary -->
+<section class="section section--alt" id="top-picks">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Top Picks</span>
+      <h2>The best <%= (chain[chain.length-1] || {}).name_en ? (chain[chain.length-1]).name_en.toLowerCase() : 'picks' %> at a glance</h2>
+      <p>Tap any pick to jump to its full review.</p>
+    </div>
+    <div class="grid-cards">
+      <% picks.slice(0, 4).forEach((p) => { %>
+      <a class="c-summary-card" href="#<%= p.review_anchor || ('product-' + (p.rank||1)) %>" data-event="top_pick_anchor_click" data-product="<%= p.id %>">
+        <%- include('../partials/award-badge', { award: p.award || 'Pick', sm: true }) %>
+        <%- include('../partials/img', { src: p.image, alt: p.brand + ' ' + p.name, width: 300, height: 225, ratio: '4/3', label: p.brand, sub: p.name }) %>
+        <h3><%= p.brand %> <%= p.name %></h3>
+        <p><%= p.best_for || '' %></p>
+        <%- include('../partials/rating-stars', { product: p, size: 'sm' }) %>
+        <span class="c-summary-card__cta">Read review <%- include('../partials/svg-icon', { name: 'arrow-right' }) %></span>
+      </a>
+      <% }); %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<% if (page.atAGlance && page.atAGlance.length) { %>
+<!-- At-a-Glance -->
+<section class="section" id="at-a-glance">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">At a Glance</span>
+      <h2>Jump to the best pick for you</h2>
+    </div>
+    <%- include('../partials/at-a-glance', { items: page.atAGlance }) %>
+  </div>
+</section>
+<% } %>
+
+<% if (picks.length) { %>
+<!-- Comparison -->
+<section class="section section--alt" id="comparison">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Comparison</span>
+      <h2>How the top picks compare</h2>
+    </div>
+    <%- include('../partials/comparison-table', { products: picks, articleSlug: a.slug }) %>
+  </div>
+</section>
+<% } %>
+
+<% if (flagship && flagship.rating_breakdown) { %>
+<!-- Rating Breakdown (flagship) -->
+<section class="section" id="rating-breakdown">
+  <div class="wrap detail-breakdown">
+    <div class="section-head" style="margin-bottom:0">
+      <span class="eyebrow">Rating Breakdown</span>
+      <h2>Why the <%= flagship.brand %> <%= flagship.name %> scores <%= (Math.round(Number(flagship.rating_editorial)*10)/10).toFixed(1) %></h2>
+      <p>Our editorial score broken down across seven weighted dimensions.</p>
+    </div>
+    <%- include('../partials/rating-breakdown', { breakdown: flagship.rating_breakdown, overall: flagship.rating_editorial }) %>
+  </div>
+</section>
+<% } %>
+
+<!-- Why Trust / How We Picked -->
+<section class="section section--alt" id="why-trust">
+  <div class="wrap" style="max-width:860px">
+    <span class="eyebrow">Why Trust Us</span>
+    <h2>How we picked these <%= (chain[chain.length-1] || {}).name_en ? (chain[chain.length-1]).name_en.toLowerCase() : 'products' %></h2>
+    <p><%= a.methodology || 'We researched real household use cases, compared the specs that actually matter, verified ecosystem compatibility (Alexa, Google Home, Apple Home, Matter), and weighed long-term costs — not just sticker price. Every pick is independently chosen; affiliate commissions never decide rankings.' %></p>
+  </div>
+</section>
+
+<!-- TOC sidebar + reviews + buying guide -->
+<div class="wrap detail-layout">
+  <aside class="detail-aside">
+    <%- include('../partials/sticky-toc', { items: page.toc }) %>
+  </aside>
+  <div class="detail-main">
+
+    <% if (picks.length) { %>
+    <section id="reviews">
+      <h2 class="detail-section-title">Editor's Picks</h2>
+      <% picks.forEach((p, i) => { const anchor = p.review_anchor || ('product-' + (i+1)); %>
+      <article class="review-block" id="<%= anchor %>" data-name="<%= p.brand %> <%= p.name %>" data-url="<%= p.affiliate_url %>" data-product-id="<%= p.id %>" data-brand="<%= p.brand %>">
+        <header class="review-block__head">
+          <span class="review-block__rank" aria-hidden="true">#<%= p.rank || (i+1) %></span>
+          <div class="review-block__title">
+            <% if (p.award) { %><%- include('../partials/award-badge', { award: p.award, sm: true }) %><% } %>
+            <h3><%= p.brand %> <%= p.name %></h3>
+          </div>
+        </header>
+
+        <div class="review-block__top">
+          <div class="review-block__media">
+            <%- include('../partials/img', { src: p.image, alt: p.brand + ' ' + p.name, width: 400, height: 300, ratio: '4/3', label: p.brand, sub: p.name }) %>
+          </div>
+          <div class="review-block__buy">
+            <%- include('../partials/rating-stars', { product: p }) %>
+            <p class="review-block__price"><span class="c-chip"><%= priceNoteLabel(p.price_note) %></span></p>
+            <%- include('../partials/cta-button', { variant: 'amazon', href: p.affiliate_url, label: 'Check Price on Amazon', icon: 'cart', event: 'affiliate_click', product: p.id, brand: p.brand, category: p.category_id, article: a.slug, ctaPosition: 'review_block', destination: 'amazon', block: true }) %>
+            <p class="review-block__disclosure meta">Price varies. As an Amazon Associate we earn from qualifying purchases.</p>
+          </div>
+        </div>
+
+        <% if (p.rating_breakdown) { %>
+        <div class="review-block__breakdown">
+          <h4>Score breakdown</h4>
+          <%- include('../partials/rating-breakdown', { breakdown: p.rating_breakdown, compact: true }) %>
+        </div>
+        <% } %>
+
+        <% if (p.best_for) { %>
+        <div class="review-block__section">
+          <h4>Why we picked it</h4>
+          <p><%= p.best_for %></p>
+        </div>
+        <% } %>
+
+        <div class="review-block__section">
+          <%- include('../partials/pros-cons', { pros: p.pros, cons: p.cons }) %>
+        </div>
+
+        <div class="review-block__whobuy">
+          <div>
+            <h4>Who should buy it</h4>
+            <p><%= p.best_for ? p.best_for.charAt(0).toLowerCase() + p.best_for.slice(1) + '.' : 'Buyers who want a strong all-round option in this category.' %></p>
+          </div>
+          <div>
+            <h4>Who should skip it</h4>
+            <p><%= (p.cons && p.cons[0]) ? 'Skip it if ' + p.cons[0].toLowerCase().replace(/\.$/, '') + ' matters to you.' : 'Skip it only if your needs fall outside this category.' %></p>
+          </div>
+        </div>
+
+        <% if (p.specs && Object.keys(p.specs).length) { %>
+        <div class="review-block__section">
+          <h4>Key specs</h4>
+          <dl class="c-speclist">
+            <% Object.entries(p.specs).forEach(([k, v]) => { %>
+            <dt><%= k %></dt><dd><%= v %></dd>
+            <% }); %>
+          </dl>
+        </div>
+        <% } %>
+
+        <div class="review-block__bottomline">
+          <h4>Bottom line</h4>
+          <p><strong><%= p.award || 'Top pick' %>.</strong> <%= p.best_for ? p.best_for : 'A solid choice in this category' %><% if (p.cons && p.cons[0]) { %>, as long as you can live with <%= p.cons[0].toLowerCase().replace(/\.$/, '') %><% } %>.</p>
+        </div>
+      </article>
+      <% }); %>
+    </section>
+    <% } %>
+
+    <% if (a.body_md) { %>
+    <section class="detail-prose" id="buying-guide">
+      <h2 class="detail-section-title">Buying Guide</h2>
+      <%- md(a.body_md) %>
+    </section>
+    <% } %>
+
+    <% if (a.buying_guide_sections && a.buying_guide_sections.length) { %>
+    <section class="detail-prose">
+      <h3>What to compare</h3>
+      <ul class="c-checklist">
+        <% a.buying_guide_sections.forEach((s) => { %><li><%- include('../partials/svg-icon', { name: 'check' }) %><span><%= s %></span></li><% }); %>
+      </ul>
+    </section>
+    <% } %>
+
+    <% if (a.key_features && a.key_features.length) { %>
+    <section id="key-features">
+      <h2 class="detail-section-title">Key Features to Compare</h2>
+      <div class="c-keyfeatures">
+        <% a.key_features.forEach((kf) => { %>
+        <div class="c-keyfeature">
+          <h3><%= kf.heading %></h3>
+          <p><%= kf.body %></p>
+        </div>
+        <% }); %>
+      </div>
+    </section>
+    <% } %>
+
+    <% if (a.tips && a.tips.length) { %>
+    <section id="tips">
+      <h2 class="detail-section-title">Tips</h2>
+      <ul class="c-tips">
+        <% a.tips.forEach((t) => { %><li><%- include('../partials/svg-icon', { name: 'check' }) %><span><%= t %></span></li><% }); %>
+      </ul>
+    </section>
+    <% } %>
+
+  </div>
+</div>
+
+<% if (a.faqs && a.faqs.length) { %>
+<!-- FAQ -->
+<section class="section section--alt" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <%- include('../partials/faq', { faqs: a.faqs, prefix: 'faq' }) %>
+  </div>
+</section>
+<% } %>
+
+<% if (page.related && page.related.length) { %>
+<!-- Related Guides -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Related Guides</span>
+      <h2>Keep researching</h2>
+    </div>
+    <%- include('../partials/related-guides-card', { articles: page.related }) %>
+  </div>
+</section>
+<% } %>
+
+<% if (a.methodology) { %>
+<!-- Methodology -->
+<section class="section section--alt" id="methodology">
+  <div class="wrap" style="max-width:860px">
+    <span class="eyebrow">Methodology</span>
+    <h2>How we tested</h2>
+    <p><%= a.methodology %></p>
+  </div>
+</section>
+<% } %>
+
+<% if (a.verdict) { %>
+<!-- Final Verdict -->
+<section class="section" id="verdict">
+  <div class="wrap" style="max-width:860px">
+    <div class="c-verdict">
+      <span class="eyebrow">Final Verdict</span>
+      <h2>The bottom line</h2>
+      <p><%= a.verdict %></p>
+      <% if (flagship) { %>
+      <%- include('../partials/cta-button', { variant: 'amazon', href: flagship.affiliate_url, label: 'Check Price on Amazon', icon: 'cart', event: 'affiliate_click', product: flagship.id, brand: flagship.brand, category: flagship.category_id, article: a.slug, ctaPosition: 'verdict', destination: 'amazon' }) %>
+      <% } %>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<%- include('../partials/newsletter') %>
+<%- include('../partials/mobile-sticky-cta') %>
+<%- include('../partials/foot') %>
